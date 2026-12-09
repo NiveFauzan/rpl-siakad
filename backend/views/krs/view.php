@@ -21,7 +21,7 @@ $badge = match ($model->status) {
     <div class="col-md-8">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-clipboard-list mr-1"></i>Rincian Mata Kuliah</h3>
+                <h3 class="card-title"><i data-lucide="clipboard-list" class="mr-1"></i>Rincian Mata Kuliah</h3>
             </div>
             <div class="card-body table-responsive p-0">
                 <table class="table table-hover">

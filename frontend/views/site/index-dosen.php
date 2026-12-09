@@ -12,7 +12,7 @@ $this->title = 'Dashboard';
     <div class="col-md-8">
         <div class="card card-primary card-outline">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-chalkboard-teacher mr-1"></i>Profil Dosen</h3>
+                <h3 class="card-title"><i data-lucide="presentation" class="mr-1"></i>Profil Dosen</h3>
             </div>
             <div class="card-body">
                 <?php if ($dosen): ?>
@@ -35,24 +35,24 @@ $this->title = 'Dashboard';
                 <h3><?= $jadwal ?></h3>
                 <p>Jadwal Mengajar</p>
             </div>
-            <div class="icon"><i class="fas fa-clock"></i></div>
-            <?= Html::a('Lihat Jadwal <i class="fas fa-arrow-circle-right"></i>', ['dosen/jadwal'], ['class' => 'small-box-footer']) ?>
+            <div class="icon"><i data-lucide="clock"></i></div>
+            <?= Html::a('Lihat Jadwal <i data-lucide="arrow-right"></i>', ['dosen/jadwal'], ['class' => 'small-box-footer']) ?>
         </div>
         <div class="small-box bg-success">
             <div class="inner">
-                <h3><i class="fas fa-pen"></i></h3>
+                <h3><i data-lucide="pen-line"></i></h3>
                 <p>Input Nilai</p>
             </div>
-            <div class="icon"><i class="fas fa-chart-bar"></i></div>
-            <?= Html::a('Input Nilai <i class="fas fa-arrow-circle-right"></i>', ['dosen/nilai'], ['class' => 'small-box-footer']) ?>
+            <div class="icon"><i data-lucide="bar-chart-3"></i></div>
+            <?= Html::a('Input Nilai <i data-lucide="arrow-right"></i>', ['dosen/nilai'], ['class' => 'small-box-footer']) ?>
         </div>
         <div class="small-box bg-warning">
             <div class="inner">
-                <h3><i class="fas fa-calendar-check"></i></h3>
+                <h3><i data-lucide="check-square"></i></h3>
                 <p>Input Presensi</p>
             </div>
-            <div class="icon"><i class="fas fa-user-check"></i></div>
-            <?= Html::a('Input Presensi <i class="fas fa-arrow-circle-right"></i>', ['dosen/presensi'], ['class' => 'small-box-footer']) ?>
+            <div class="icon"><i data-lucide="user-check"></i></div>
+            <?= Html::a('Input Presensi <i data-lucide="arrow-right"></i>', ['dosen/presensi'], ['class' => 'small-box-footer']) ?>
         </div>
     </div>
 </div>

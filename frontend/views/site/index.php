@@ -15,7 +15,7 @@ $this->title = 'Dashboard';
     <div class="col-md-8">
         <div class="card card-primary card-outline">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-user-graduate mr-1"></i>Profil Mahasiswa</h3>
+                <h3 class="card-title"><i data-lucide="user" class="mr-1"></i>Profil Mahasiswa</h3>
             </div>
             <div class="card-body">
                 <?php if ($mahasiswa): ?>
@@ -36,7 +36,7 @@ $this->title = 'Dashboard';
     <div class="col-md-4">
         <div class="card card-success card-outline">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-clipboard-list mr-1"></i>KRS Aktif</h3>
+                <h3 class="card-title"><i data-lucide="clipboard-list" class="mr-1"></i>KRS Aktif</h3>
             </div>
             <div class="card-body">
                 <?php if ($krsAktif): ?>
@@ -65,20 +65,20 @@ $this->title = 'Dashboard';
 <div class="row">
     <div class="col-12 col-sm-4">
         <div class="small-box bg-info">
-            <div class="inner"><h3><i class="fas fa-clock"></i></h3><p>Jadwal Kuliah</p></div>
-            <?= Html::a('Lihat <i class="fas fa-arrow-circle-right"></i>', ['mahasiswa/jadwal'], ['class' => 'small-box-footer']) ?>
+            <div class="inner"><h3><i data-lucide="clock"></i></h3><p>Jadwal Kuliah</p></div>
+            <?= Html::a('Lihat <i data-lucide="arrow-right"></i>', ['mahasiswa/jadwal'], ['class' => 'small-box-footer']) ?>
         </div>
     </div>
     <div class="col-12 col-sm-4">
         <div class="small-box bg-success">
-            <div class="inner"><h3><i class="fas fa-chart-bar"></i></h3><p>Nilai</p></div>
-            <?= Html::a('Lihat <i class="fas fa-arrow-circle-right"></i>', ['mahasiswa/nilai'], ['class' => 'small-box-footer']) ?>
+            <div class="inner"><h3><i data-lucide="bar-chart-3"></i></h3><p>Nilai</p></div>
+            <?= Html::a('Lihat <i data-lucide="arrow-right"></i>', ['mahasiswa/nilai'], ['class' => 'small-box-footer']) ?>
         </div>
     </div>
     <div class="col-12 col-sm-4">
         <div class="small-box bg-warning">
-            <div class="inner"><h3><i class="fas fa-calendar-check"></i></h3><p>Presensi</p></div>
-            <?= Html::a('Lihat <i class="fas fa-arrow-circle-right"></i>', ['mahasiswa/presensi'], ['class' => 'small-box-footer']) ?>
+            <div class="inner"><h3><i data-lucide="check-square"></i></h3><p>Presensi</p></div>
+            <?= Html::a('Lihat <i data-lucide="arrow-right"></i>', ['mahasiswa/presensi'], ['class' => 'small-box-footer']) ?>
         </div>
     </div>
 </div>

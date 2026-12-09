@@ -13,7 +13,7 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-book mr-1"></i>Data Mata Kuliah</h3>
+        <h3 class="card-title"><i data-lucide="book-open" class="mr-1"></i>Data Mata Kuliah</h3>
         <div class="card-tools">
             <?= Html::a('<i class="fas fa-plus"></i> Tambah', ['create'], ['class' => 'btn btn-success btn-sm']) ?>
         </div>

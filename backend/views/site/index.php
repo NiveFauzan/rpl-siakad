@@ -14,7 +14,7 @@ $krsTerbaru = $krsTerbaru ?? [];
 <div class="row">
     <div class="col-12 col-sm-6 col-md-3">
         <div class="info-box">
-            <span class="info-box-icon bg-info elevation-1"><i class="fas fa-user-graduate"></i></span>
+            <span class="info-box-icon elevation-1"><i data-lucide="users"></i></span>
             <div class="info-box-content">
                 <span class="info-box-text">Mahasiswa</span>
                 <span class="info-box-number"><?= $counts['mahasiswa'] ?? 0 ?></span>
@@ -23,7 +23,7 @@ $krsTerbaru = $krsTerbaru ?? [];
     </div>
     <div class="col-12 col-sm-6 col-md-3">
         <div class="info-box">
-            <span class="info-box-icon bg-success elevation-1"><i class="fas fa-chalkboard-teacher"></i></span>
+            <span class="info-box-icon elevation-1"><i data-lucide="presentation"></i></span>
             <div class="info-box-content">
                 <span class="info-box-text">Dosen</span>
                 <span class="info-box-number"><?= $counts['dosen'] ?? 0 ?></span>
@@ -32,7 +32,7 @@ $krsTerbaru = $krsTerbaru ?? [];
     </div>
     <div class="col-12 col-sm-6 col-md-3">
         <div class="info-box">
-            <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-book"></i></span>
+            <span class="info-box-icon elevation-1"><i data-lucide="book-open"></i></span>
             <div class="info-box-content">
                 <span class="info-box-text">Mata Kuliah</span>
                 <span class="info-box-number"><?= $counts['mataKuliah'] ?? 0 ?></span>
@@ -41,7 +41,7 @@ $krsTerbaru = $krsTerbaru ?? [];
     </div>
     <div class="col-12 col-sm-6 col-md-3">
         <div class="info-box">
-            <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-clipboard-check"></i></span>
+            <span class="info-box-icon elevation-1"><i data-lucide="clipboard-check"></i></span>
             <div class="info-box-content">
                 <span class="info-box-text">KRS Menunggu</span>
                 <span class="info-box-number"><?= $counts['krsMenunggu'] ?? 0 ?></span>
@@ -54,7 +54,7 @@ $krsTerbaru = $krsTerbaru ?? [];
     <div class="col-md-8">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-clock mr-1"></i>Jadwal Perkuliahan Terbaru</h3>
+                <h3 class="card-title"><i data-lucide="clock" class="mr-1"></i>Jadwal Perkuliahan Terbaru</h3>
             </div>
             <div class="card-body table-responsive p-0">
                 <table class="table table-hover text-nowrap">
@@ -89,7 +89,7 @@ $krsTerbaru = $krsTerbaru ?? [];
     <div class="col-md-4">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-list mr-1"></i>KRS Terbaru</h3>
+                <h3 class="card-title"><i data-lucide="list" class="mr-1"></i>KRS Terbaru</h3>
             </div>
             <div class="card-body p-0">
                 <ul class="products-list product-list-in-card pl-2 pr-2">
@@ -120,7 +120,7 @@ $krsTerbaru = $krsTerbaru ?? [];
 <div class="row">
     <div class="col-12">
         <div class="callout callout-info">
-            <h5><i class="fas fa-calendar-alt"></i> Tahun Ajaran Aktif</h5>
+            <h5><i data-lucide="calendar-days"></i> Tahun Ajaran Aktif</h5>
             <p class="mb-0"><?= Html::encode($tahunAktif->nama . ' - Semester ' . $tahunAktif->semester) ?></p>
         </div>
     </div>

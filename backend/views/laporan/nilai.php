@@ -11,7 +11,7 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-chart-bar mr-1"></i>Rekap Nilai Mahasiswa</h3>
+        <h3 class="card-title"><i data-lucide="bar-chart-3" class="mr-1"></i>Rekap Nilai Mahasiswa</h3>
     </div>
     <div class="card-body table-responsive p-0">
         <?= GridView::widget([

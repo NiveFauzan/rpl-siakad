@@ -11,7 +11,7 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-clock mr-1"></i>Jadwal Mengajar</h3>
+        <h3 class="card-title"><i data-lucide="clock" class="mr-1"></i>Jadwal Mengajar</h3>
     </div>
     <div class="card-body table-responsive p-0">
         <table class="table table-hover text-nowrap">

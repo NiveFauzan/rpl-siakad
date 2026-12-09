@@ -13,7 +13,7 @@ $this->title = $name;
     <div class="error-page">
         <h2 class="headline text-danger"><?= Html::encode(isset($exception->statusCode) ? $exception->statusCode : 500) ?></h2>
         <div class="error-content">
-            <h3><i class="fas fa-exclamation-triangle text-danger"></i> <?= Html::encode($name) ?></h3>
+            <h3><i data-lucide="triangle-alert" class="text-danger"></i> <?= Html::encode($name) ?></h3>
             <p><?= nl2br(Html::encode($message)) ?></p>
             <p><a href="<?= Yii::$app->homeUrl ?>" class="btn btn-primary">Kembali ke Beranda</a></p>
         </div>

@@ -16,7 +16,7 @@ $statusLabels = ['' => 'Semua Status'] + Krs::statusLabels();
 ?>
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-clipboard-check mr-1"></i>Daftar KRS Mahasiswa</h3>
+        <h3 class="card-title"><i data-lucide="clipboard-check" class="mr-1"></i>Daftar KRS Mahasiswa</h3>
     </div>
     <div class="card-body">
         <div class="row mb-2">

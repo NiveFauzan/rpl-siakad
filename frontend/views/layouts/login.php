@@ -5,8 +5,11 @@
 
 use yii\helpers\Html;
 
-\hail812\adminlte3\assets\FontAwesomeAsset::register($this);
 \hail812\adminlte3\assets\AdminLteAsset::register($this);
+$this->registerCssFile('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');
+$this->registerCssFile('@web/css/site.css');
+$this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
+$this->registerJs('lucide.createIcons();', \yii\web\View::POS_END);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>

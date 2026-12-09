@@ -15,13 +15,13 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="card">
     <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-pen mr-1"></i>Input Nilai</h3>
+        <h3 class="card-title"><i data-lucide="pen-line" class="mr-1"></i>Input Nilai</h3>
     </div>
     <div class="card-body">
         <form method="get" class="form-inline mb-3">
             <label class="mr-2">Mata Kuliah:</label>
             <select name="jadwal_id" class="form-control mr-2" onchange="this.form.submit()">
-                <option value="">— Pilih jadwal —</option>
+                <option value="">â€” Pilih jadwal â€”</option>
                 <?php foreach ($jadwalList as $j): ?>
                     <option value="<?= $j->id ?>" <?= $jadwalId === $j->id ? 'selected' : '' ?>>
                         <?= Html::encode($j->mataKuliah->nama ?? $j->id) ?> (<?= Html::encode($j->kelas) ?>)
