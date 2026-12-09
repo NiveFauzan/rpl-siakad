@@ -135,18 +135,19 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
 
         <section class="content-header">
             <div class="container-fluid">
-                <div class="d-flex align-items-center justify-content-between flex-wrap">
-                    <div>
-                        <h1><?= Html::encode($this->title) ?></h1>
-                        <?php if (isset($this->params['breadcrumbs'])): ?>
-                            <?= \yii\widgets\Breadcrumbs::widget([
-                                'tag' => 'nav',
-                                'class' => 'breadcrumb',
-                                'homeLink' => ['label' => 'Beranda', 'url' => ['site/index']],
-                                'links' => $this->params['breadcrumbs'] ?? [],
-                            ]) ?>
-                        <?php endif; ?>
-                    </div>
+                <div class="page-heading">
+                    <h1><?= Html::encode($this->title) ?></h1>
+                    <?php if (isset($this->params['breadcrumbs'])): ?>
+                        <?= \yii\widgets\Breadcrumbs::widget([
+                            'tag' => 'ol',
+                            'class' => 'breadcrumb page-breadcrumb',
+                            'itemTemplate' => "<li class=\"breadcrumb-item\">{link}</li>\n",
+                            'activeItemTemplate' => "<li class=\"breadcrumb-item active\" aria-current=\"page\">{link}</li>\n",
+                            'homeLink' => ['label' => 'Beranda', 'url' => ['site/index']],
+                            'links' => $this->params['breadcrumbs'] ?? [],
+                            'options' => ['aria-label' => 'Breadcrumb'],
+                        ]) ?>
+                    <?php endif; ?>
                 </div>
             </div>
         </section>

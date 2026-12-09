@@ -323,12 +323,25 @@ a:hover {
    Page header
    ============================================================ */
 .content-header {
-    padding: 1.6rem 1.75rem 0.5rem;
+    padding: 1.25rem 1.75rem 0.65rem;
+}
+
+.page-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
 }
 
 .content-header h1 {
     font-size: 1.55rem;
     font-weight: 500;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.page-breadcrumb {
+    min-height: 1.25rem;
     margin: 0;
 }
 
@@ -725,9 +738,31 @@ label, .control-label {
     margin-bottom: 1.5rem;
 }
 
-/* ============================================================
-   Misc
-   ============================================================ */
+/* Breadcrumb terpisah dari h1, tampil sebagai baris kecil */
+.breadcrumb.page-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    min-height: 1.25rem;
+    height: 1.25rem;
+    line-height: 1.25;
+    margin-top: 0.25rem;
+}
+
+.breadcrumb.page-breadcrumb .breadcrumb-item {
+    line-height: 1.25rem;
+}
+
+.breadcrumb.page-breadcrumb .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.breadcrumb.page-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    content: '›';
+    padding: 0 0.45rem;
+}
 .muted { color: var(--muted); }
 .faint { color: var(--faint); }
 
