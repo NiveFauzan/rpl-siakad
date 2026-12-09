@@ -4,55 +4,38 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\models\Dosen;
+use common\models\Jadwal;
+use common\models\Krs;
 use common\models\LoginForm;
-use frontend\models\ContactForm;
-use frontend\models\PasswordResetRequestForm;
-use frontend\models\ResendVerificationEmailForm;
-use frontend\models\ResetPasswordForm;
-use frontend\models\SignupForm;
-use frontend\models\VerifyEmailForm;
+use common\models\Mahasiswa;
+use common\models\Nilai;
+use common\models\Presensi;
+use common\models\TahunAjaran;
 use Yii;
-use yii\base\InvalidArgumentException;
-use yii\captcha\CaptchaAction;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
-use yii\mail\MailerInterface;
-use yii\web\BadRequestHttpException;
 use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
 
 /**
- * Site controller
+ * Site controller (frontend).
  */
 class SiteController extends Controller
 {
-    public function __construct(
-        $id,
-        $module,
-        private readonly MailerInterface $mailer,
-        $config = [],
-    ) {
-        parent::__construct($id, $module, $config);
-    }
-
-    /**
-     * {@inheritdoc}
-     */
     public function behaviors(): array
     {
         return [
             'access' => [
                 'class' => AccessControl::class,
-                'only' => ['logout', 'signup'],
                 'rules' => [
                     [
-                        'actions' => ['signup'],
+                        'actions' => ['login', 'error'],
                         'allow' => true,
-                        'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['logout'],
+                        'actions' => ['logout', 'index'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -67,47 +50,69 @@ class SiteController extends Controller
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function actions(): array
     {
         return [
             'error' => [
                 'class' => ErrorAction::class,
             ],
-            'captcha' => [
-                'class' => CaptchaAction::class,
-                'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
-            ],
         ];
     }
 
-    /**
-     * Displays homepage.
-     *
-     * @return string
-     */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        $user = Yii::$app->user->identity;
+        $role = $user->getPrimaryRole();
+
+        if ($role === 'dosen') {
+            $dosen = Dosen::findByUserId($user->id);
+
+            return $this->render('index-dosen', [
+                'dosen' => $dosen,
+                'jadwal' => $dosen ? Jadwal::find()->with(['mataKuliah'])->where(['dosen_id' => $dosen->id])->count() : 0,
+            ]);
+        }
+
+        $mahasiswa = Mahasiswa::findByUserId($user->id);
+        $tahunAktif = TahunAjaran::getAktif();
+
+        $krsAktif = null;
+        $totalSks = 0;
+        if ($mahasiswa !== null && $tahunAktif !== null) {
+            $krsAktif = Krs::find()->where(['mahasiswa_id' => $mahasiswa->id, 'tahun_ajaran_id' => $tahunAktif->id])->orderBy(['id' => SORT_DESC])->one();
+            if ($krsAktif !== null) {
+                $totalSks = $krsAktif->getTotalSks();
+            }
+        }
+
+        return $this->render('index', [
+            'mahasiswa' => $mahasiswa,
+            'tahunAktif' => $tahunAktif,
+            'krsAktif' => $krsAktif,
+            'totalSks' => $totalSks,
+        ]);
     }
 
-    /**
-     * Logs in a user.
-     *
-     * @return string|Response
-     */
     public function actionLogin(): string|Response
     {
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
         }
 
-        $model = new LoginForm();
+        $this->layout = 'login';
 
+        $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+            $role = Yii::$app->user->identity->getPrimaryRole();
+            if (in_array($role, ['mahasiswa', 'dosen'], true)) {
+                return $this->goBack();
+            }
+
+            Yii::$app->user->logout();
+            Yii::$app->session->setFlash('error', 'Akun ini adalah akun Admin/Kaprodi. Silakan login melalui panel administrasi.');
+            $model->password = '';
+
+            return $this->render('login', ['model' => $model]);
         }
 
         $model->password = '';
@@ -117,190 +122,10 @@ class SiteController extends Controller
         ]);
     }
 
-    /**
-     * Logs out the current user.
-     *
-     * @return Response
-     */
     public function actionLogout(): Response
     {
         Yii::$app->user->logout();
 
         return $this->goHome();
-    }
-
-    /**
-     * Displays contact page.
-     *
-     * @return string|Response
-     */
-    public function actionContact(): string|Response
-    {
-        $model = new ContactForm();
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-            $sent = $model->sendEmail(
-                $this->mailer,
-                Yii::$app->params['adminEmail'],
-                Yii::$app->params['senderEmail'],
-                Yii::$app->params['senderName'],
-            );
-
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Thank you for contacting us. We will respond to you as soon as possible.');
-            } else {
-                Yii::$app->session->setFlash('error', 'There was an error sending your message.');
-            }
-
-            return $this->refresh();
-        }
-
-        return $this->render('contact', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Displays about page.
-     *
-     * @return string
-     */
-    public function actionAbout(): string
-    {
-        return $this->render('about');
-    }
-
-    /**
-     * Signs user up.
-     *
-     * @return string|Response
-     */
-    public function actionSignup(): string|Response
-    {
-        $model = new SignupForm();
-
-        $signed = $model->load(Yii::$app->request->post()) && $model->signup(
-            $this->mailer,
-            Yii::$app->params['supportEmail'],
-            Yii::$app->name,
-        );
-
-        if ($signed) {
-            Yii::$app->session->setFlash('success', 'Thank you for registration. Please check your inbox for verification email.');
-            return $this->goHome();
-        }
-
-        return $this->render('signup', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Requests password reset.
-     *
-     * @return string|Response
-     */
-    public function actionRequestPasswordReset(): string|Response
-    {
-        $model = new PasswordResetRequestForm();
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-            $sent = $model->sendEmail(
-                $this->mailer,
-                Yii::$app->params['supportEmail'],
-                Yii::$app->name,
-            );
-
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
-
-                return $this->goHome();
-            }
-
-            Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
-        }
-
-        return $this->render('requestPasswordResetToken', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Resets password.
-     *
-     * @param string $token
-     * @return string|Response
-     * @throws BadRequestHttpException
-     */
-    public function actionResetPassword(string $token): string|Response
-    {
-        try {
-            $model = new ResetPasswordForm($token);
-        } catch (InvalidArgumentException $e) {
-            throw new BadRequestHttpException($e->getMessage());
-        }
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
-            Yii::$app->session->setFlash('success', 'New password saved.');
-
-            return $this->goHome();
-        }
-
-        return $this->render('resetPassword', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Verify email address
-     *
-     * @param string $token
-     * @return Response
-     * @throws BadRequestHttpException
-     */
-    public function actionVerifyEmail(string $token): Response
-    {
-        try {
-            $model = new VerifyEmailForm($token);
-        } catch (InvalidArgumentException $e) {
-            throw new BadRequestHttpException($e->getMessage());
-        }
-
-        if ($model->verifyEmail()) {
-            Yii::$app->session->setFlash('success', 'Your email has been confirmed!');
-            return $this->goHome();
-        }
-
-        Yii::$app->session->setFlash('error', 'Sorry, we are unable to verify your account with provided token.');
-        return $this->goHome();
-    }
-
-    /**
-     * Resend verification email
-     *
-     * @return string|Response
-     */
-    public function actionResendVerificationEmail(): string|Response
-    {
-        $model = new ResendVerificationEmailForm();
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-            $sent = $model->sendEmail(
-                $this->mailer,
-                Yii::$app->params['supportEmail'],
-                Yii::$app->name,
-            );
-
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
-                return $this->goHome();
-            }
-
-            Yii::$app->session->setFlash('error', 'Sorry, we are unable to resend verification email for the provided email address.');
-        }
-
-        return $this->render('resendVerificationEmail', [
-            'model' => $model,
-        ]);
     }
 }

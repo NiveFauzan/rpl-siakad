@@ -5,50 +5,42 @@ declare(strict_types=1);
 namespace backend\controllers;
 
 use common\models\LoginForm;
+use common\models\Dosen;
+use common\models\Jadwal;
+use common\models\Krs;
+use common\models\Mahasiswa;
+use common\models\MataKuliah;
+use common\models\Nilai;
+use common\models\Presensi;
+use common\models\Prodi;
+use common\models\TahunAjaran;
 use Yii;
-use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
-use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
 
 /**
- * Site controller
+ * Site controller (backend).
  */
-class SiteController extends Controller
+class SiteController extends BaseController
 {
-    /**
-     * {@inheritdoc}
-     */
     public function behaviors(): array
     {
-        return [
-            'access' => [
-                'class' => AccessControl::class,
-                'rules' => [
-                    [
-                        'actions' => ['login', 'error'],
-                        'allow' => true,
-                    ],
-                    [
-                        'actions' => ['logout', 'index'],
-                        'allow' => true,
-                        'roles' => ['@'],
-                    ],
-                ],
-            ],
-            'verbs' => [
-                'class' => VerbFilter::class,
-                'actions' => [
-                    'logout' => ['post'],
-                ],
+        $behaviors = parent::behaviors();
+        $behaviors['access']['rules'][] = [
+            'actions' => ['login', 'error'],
+            'allow' => true,
+        ];
+        $behaviors['verbs'] = [
+            'class' => VerbFilter::class,
+            'actions' => [
+                'logout' => ['post'],
             ],
         ];
+
+        return $behaviors;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function actions(): array
     {
         return [
@@ -58,32 +50,47 @@ class SiteController extends Controller
         ];
     }
 
-    /**
-     * Displays homepage.
-     *
-     * @return string
-     */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        $tahunAktif = TahunAjaran::getAktif();
+        $counts = [
+            'mahasiswa' => (int) Mahasiswa::find()->count(),
+            'dosen' => (int) Dosen::find()->count(),
+            'mataKuliah' => (int) MataKuliah::find()->count(),
+            'prodi' => (int) Prodi::find()->count(),
+            'jadwal' => (int) Jadwal::find()->count(),
+            'krsMenunggu' => (int) Krs::find()->where(['status' => Krs::STATUS_SUBMITTED])->count(),
+            'krsDisetujui' => (int) Krs::find()->where(['status' => Krs::STATUS_APPROVED])->count(),
+        ];
+
+        return $this->render('index', [
+            'counts' => $counts,
+            'tahunAktif' => $tahunAktif,
+            'jadwalTerbaru' => Jadwal::find()->with(['mataKuliah', 'dosen'])->orderBy(['id' => SORT_DESC])->limit(5)->all(),
+            'krsTerbaru' => Krs::find()->with(['mahasiswa'])->orderBy(['id' => SORT_DESC])->limit(5)->all(),
+        ]);
     }
 
-    /**
-     * Login action.
-     *
-     * @return string|Response
-     */
     public function actionLogin(): string|Response
     {
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
         }
 
-        $this->layout = 'blank';
+        $this->layout = 'login';
 
         $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+            $role = Yii::$app->user->identity->getPrimaryRole();
+            if (in_array($role, ['admin', 'kaprodi'], true)) {
+                return $this->goBack();
+            }
+
+            Yii::$app->user->logout();
+            Yii::$app->session->setFlash('error', 'Akun ini bukan akun Admin/Kaprodi. Silakan login melalui portal mahasiswa/dosen.');
+            $model->password = '';
+
+            return $this->render('login', ['model' => $model]);
         }
 
         $model->password = '';
@@ -93,11 +100,6 @@ class SiteController extends Controller
         ]);
     }
 
-    /**
-     * Logout action.
-     *
-     * @return Response
-     */
     public function actionLogout(): Response
     {
         Yii::$app->user->logout();
