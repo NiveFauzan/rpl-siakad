@@ -13,6 +13,7 @@ $this->registerCssFile('https://fonts.googleapis.com/css?family=Source+Sans+Pro:
 $assetDir = Yii::$app->assetManager->getPublishedUrl('@vendor/almasaeed2010/adminlte/dist');
 
 $user = Yii::$app->user->identity;
+$displayName = $user instanceof User ? $user->getDisplayName() : 'Tamu';
 $role = $user instanceof User ? $user->getPrimaryRole() : null;
 $roleLabel = match ($role) {
     'admin' => 'Admin Akademik',
@@ -52,7 +53,7 @@ $roleLabel = match ($role) {
             <li class="nav-item dropdown">
                 <a class="nav-link" data-toggle="dropdown" href="#">
                     <i class="fas fa-user-circle fa-lg"></i>
-                    <span class="ml-1 d-none d-sm-inline-block"><?= Html::encode($user->getDisplayName()) ?></span>
+                    <span class="ml-1 d-none d-sm-inline-block"><?= Html::encode($displayName) ?></span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right">
                     <span class="dropdown-header"><?= $roleLabel ?></span>
@@ -74,7 +75,7 @@ $roleLabel = match ($role) {
         <div class="sidebar">
             <div class="user-panel mt-3 pb-3 mb-3 d-flex">
                 <div class="info">
-                    <span class="d-block text-light"><?= Html::encode($user->getDisplayName()) ?></span>
+                    <span class="d-block text-light"><?= Html::encode($displayName) ?></span>
                     <span class="d-block text-muted small"><?= $roleLabel ?></span>
                 </div>
             </div>
