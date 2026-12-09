@@ -5,9 +5,8 @@
 
 use yii\helpers\Html;
 
-\hail812\adminlte3\assets\AdminLteAsset::register($this);
-$this->registerCssFile('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');
-$this->registerCssFile('@web/css/site.css');
+\backend\assets\DesignAsset::register($this);
+$this->registerCssFile('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
 $this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
 $this->registerJs('lucide.createIcons();', \yii\web\View::POS_END);
 ?>
@@ -19,7 +18,7 @@ $this->registerJs('lucide.createIcons();', \yii\web\View::POS_END);
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php $this->registerCsrfMetaTags() ?>
-    <title><?= Html::encode($this->title) ?> | SIAKAD</title>
+    <title><?= Html::encode($this->title) ?> · SIAKAD</title>
     <?php $this->head() ?>
 </head>
 <body class="hold-transition login-page">

@@ -11,56 +11,41 @@ $tahunAktif = $tahunAktif ?? null;
 $jadwalTerbaru = $jadwalTerbaru ?? [];
 $krsTerbaru = $krsTerbaru ?? [];
 ?>
-<div class="row">
-    <div class="col-12 col-sm-6 col-md-3">
-        <div class="info-box">
-            <span class="info-box-icon elevation-1"><i data-lucide="users"></i></span>
-            <div class="info-box-content">
-                <span class="info-box-text">Mahasiswa</span>
-                <span class="info-box-number"><?= $counts['mahasiswa'] ?? 0 ?></span>
-            </div>
-        </div>
+<div class="stat-grid">
+    <div class="stat-card">
+        <p class="stat-label">Mahasiswa</p>
+        <p class="stat-value"><?= $counts['mahasiswa'] ?? 0 ?></p>
+        <p class="stat-foot"><?= $counts['prodi'] ?? 0 ?> program studi</p>
     </div>
-    <div class="col-12 col-sm-6 col-md-3">
-        <div class="info-box">
-            <span class="info-box-icon elevation-1"><i data-lucide="presentation"></i></span>
-            <div class="info-box-content">
-                <span class="info-box-text">Dosen</span>
-                <span class="info-box-number"><?= $counts['dosen'] ?? 0 ?></span>
-            </div>
-        </div>
+    <div class="stat-card">
+        <p class="stat-label">Dosen</p>
+        <p class="stat-value"><?= $counts['dosen'] ?? 0 ?></p>
+        <p class="stat-foot">Pengajar aktif</p>
     </div>
-    <div class="col-12 col-sm-6 col-md-3">
-        <div class="info-box">
-            <span class="info-box-icon elevation-1"><i data-lucide="book-open"></i></span>
-            <div class="info-box-content">
-                <span class="info-box-text">Mata Kuliah</span>
-                <span class="info-box-number"><?= $counts['mataKuliah'] ?? 0 ?></span>
-            </div>
-        </div>
+    <div class="stat-card">
+        <p class="stat-label">Mata kuliah</p>
+        <p class="stat-value"><?= $counts['mataKuliah'] ?? 0 ?></p>
+        <p class="stat-foot"><?= $counts['jadwal'] ?? 0 ?> jadwal terjadwal</p>
     </div>
-    <div class="col-12 col-sm-6 col-md-3">
-        <div class="info-box">
-            <span class="info-box-icon elevation-1"><i data-lucide="clipboard-check"></i></span>
-            <div class="info-box-content">
-                <span class="info-box-text">KRS Menunggu</span>
-                <span class="info-box-number"><?= $counts['krsMenunggu'] ?? 0 ?></span>
-            </div>
-        </div>
+    <div class="stat-card">
+        <p class="stat-label">KRS menunggu verifikasi</p>
+        <p class="stat-value"><?= $counts['krsMenunggu'] ?? 0 ?></p>
+        <p class="stat-foot"><?= $counts['krsDisetujui'] ?? 0 ?> disetujui</p>
     </div>
 </div>
 
 <div class="row">
-    <div class="col-md-8">
+    <div class="col-lg-8">
         <div class="card">
-            <div class="card-header">
-                <h3 class="card-title"><i data-lucide="clock" class="mr-1"></i>Jadwal Perkuliahan Terbaru</h3>
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h3 class="card-title">Jadwal perkuliahan terbaru</h3>
+                <?= Html::a('Lihat semua', ['jadwal/index'], ['class' => 'btn btn-sm btn-default']) ?>
             </div>
             <div class="card-body table-responsive p-0">
-                <table class="table table-hover text-nowrap">
+                <table class="table table-hover">
                     <thead>
                         <tr>
-                            <th>Mata Kuliah</th>
+                            <th>Mata kuliah</th>
                             <th>Dosen</th>
                             <th>Hari</th>
                             <th>Jam</th>
@@ -78,7 +63,7 @@ $krsTerbaru = $krsTerbaru ?? [];
                             </tr>
                         <?php endforeach; ?>
                         <?php if (empty($jadwalTerbaru)): ?>
-                            <tr><td colspan="5" class="text-center text-muted">Belum ada jadwal.</td></tr>
+                            <tr><td colspan="5" class="text-center muted">Belum ada jadwal.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -86,43 +71,41 @@ $krsTerbaru = $krsTerbaru ?? [];
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-lg-4">
         <div class="card">
-            <div class="card-header">
-                <h3 class="card-title"><i data-lucide="list" class="mr-1"></i>KRS Terbaru</h3>
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h3 class="card-title">KRS terbaru</h3>
+                <?= Html::a('Semua', ['krs/index'], ['class' => 'btn btn-sm btn-default']) ?>
             </div>
             <div class="card-body p-0">
-                <ul class="products-list product-list-in-card pl-2 pr-2">
+                <ul class="list-group list-group-flush">
                     <?php foreach ($krsTerbaru as $k): ?>
-                        <li class="item">
-                            <div class="product-info">
-                                <span class="product-title">
-                                    <?= Html::encode($k->mahasiswa->nama ?? '-') ?>
-                                    <span class="badge badge-<?= $k->status === Krs::STATUS_APPROVED ? 'success' : ($k->status === Krs::STATUS_SUBMITTED ? 'warning' : 'secondary') ?> float-right"><?= Html::encode($k->statusLabel) ?></span>
-                                </span>
-                                <span class="product-description"><?= Html::encode($k->nomor) ?></span>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="font-weight-600"><?= Html::encode($k->mahasiswa->nama ?? '-') ?></div>
+                                <div class="muted" style="font-size:0.78rem;"><?= Html::encode($k->nomor) ?></div>
                             </div>
+                            <?php $badge = match ($k->status) {
+                                Krs::STATUS_APPROVED => 'success',
+                                Krs::STATUS_SUBMITTED => 'warning',
+                                Krs::STATUS_REJECTED => 'danger',
+                                default => 'secondary',
+                            }; ?>
+                            <span class="badge badge-<?= $badge ?>"><?= Html::encode($k->statusLabel) ?></span>
                         </li>
                     <?php endforeach; ?>
                     <?php if (empty($krsTerbaru)): ?>
-                        <li class="item"><span class="text-muted">Belum ada KRS.</span></li>
+                        <li class="list-group-item muted">Belum ada KRS.</li>
                     <?php endif; ?>
                 </ul>
             </div>
-            <div class="card-footer text-center">
-                <?= Html::a('Lihat Semua KRS', ['krs/index'], ['class' => 'btn btn-sm btn-outline-secondary']) ?>
-            </div>
         </div>
-    </div>
-</div>
 
-<?php if ($tahunAktif !== null): ?>
-<div class="row">
-    <div class="col-12">
-        <div class="callout callout-info">
-            <h5><i data-lucide="calendar-days"></i> Tahun Ajaran Aktif</h5>
-            <p class="mb-0"><?= Html::encode($tahunAktif->nama . ' - Semester ' . $tahunAktif->semester) ?></p>
-        </div>
+        <?php if ($tahunAktif !== null): ?>
+            <div class="callout callout-info mb-0">
+                <h5 style="font-size:0.9rem;margin:0 0 0.25rem;">Tahun ajaran aktif</h5>
+                <p class="mb-0" style="font-size:0.88rem;"><?= Html::encode($tahunAktif->nama . ' · Semester ' . $tahunAktif->semester) ?></p>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
-<?php endif; ?>

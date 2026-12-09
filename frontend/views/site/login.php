@@ -6,18 +6,17 @@
 use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
 
-$this->title = 'Login Mahasiswa & Dosen';
+$this->title = 'Masuk · Mahasiswa & Dosen';
 ?>
 <div class="login-box">
-    <div class="login-logo mb-4 text-center">
-        <span class="brand-logo mx-auto" style="width:64px;height:64px;border-radius:20px;margin-bottom:14px;"><i data-lucide="graduation-cap" style="width:30px;height:30px;"></i></span>
-        <a href="<?= Yii::$app->homeUrl ?>">SIAKAD</a>
-        <p class="text-white-50 mb-0 mt-1" style="font-size:0.9rem;">Sistem Informasi Akademik</p>
+    <div class="login-logo mb-4">
+        <a href="<?= Yii::$app->homeUrl ?>"><span class="brand-mark"></span>SIAKAD</a>
+        <p class="mb-0 mt-2" style="color:var(--faint);font-size:0.88rem;">Sistem Informasi Akademik</p>
     </div>
 
     <div class="card">
         <div class="card-body login-card-body">
-            <p class="login-box-msg">Portal Mahasiswa & Dosen</p>
+            <p class="login-box-msg">Masuk sebagai Mahasiswa atau Dosen</p>
 
             <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
 
@@ -34,14 +33,14 @@ $this->title = 'Login Mahasiswa & Dosen';
                     <?= $form->field($model, 'rememberMe')->checkbox() ?>
                 </div>
                 <div class="col-5">
-                    <?= Html::submitButton('Masuk <i data-lucide="log-in"></i>', ['class' => 'btn btn-primary btn-block', 'name' => 'login-button']) ?>
+                    <?= Html::submitButton('Masuk', ['class' => 'btn btn-primary btn-block', 'name' => 'login-button']) ?>
                 </div>
             </div>
 
             <?php ActiveForm::end(); ?>
 
             <p class="mb-0 mt-4 text-muted small text-center">
-                Admin & Kaprodi login di <a href="http://localhost/rpl-siakad/backend/web/">panel administrasi</a>.
+                Admin & kaprodi masuk lewat <a href="http://localhost/rpl-siakad/backend/web/">panel administrasi</a>.
             </p>
         </div>
     </div>

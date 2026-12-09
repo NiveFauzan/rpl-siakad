@@ -9,50 +9,66 @@ use yii\helpers\Html;
 $this->title = 'Dashboard';
 ?>
 <div class="row">
-    <div class="col-md-8">
-        <div class="card card-primary card-outline">
+    <div class="col-lg-8">
+        <div class="card">
             <div class="card-header">
-                <h3 class="card-title"><i data-lucide="presentation" class="mr-1"></i>Profil Dosen</h3>
+                <h3 class="card-title">Profil dosen</h3>
             </div>
             <div class="card-body">
                 <?php if ($dosen): ?>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="avatar-circle mr-3" style="width:46px;height:46px;font-size:1.2rem;"><?= Html::encode(mb_substr($dosen->nama, 0, 1)) ?></div>
+                        <div>
+                            <div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:500;color:var(--ink);"><?= Html::encode($dosen->namaLengkap) ?></div>
+                            <div class="muted" style="font-size:0.85rem;"><?= Html::encode($dosen->nidn) ?></div>
+                        </div>
+                    </div>
                     <dl class="row mb-0">
-                        <dt class="col-sm-3">Nama</dt><dd class="col-sm-9"><?= Html::encode($dosen->namaLengkap) ?></dd>
-                        <dt class="col-sm-3">NIDN</dt><dd class="col-sm-9"><?= Html::encode($dosen->nidn) ?></dd>
-                        <dt class="col-sm-3">Program Studi</dt><dd class="col-sm-9"><?= Html::encode($dosen->prodi->nama ?? '-') ?></dd>
-                        <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><?= Html::encode($dosen->email ?? '-') ?></dd>
+                        <dt class="col-sm-4 muted" style="font-weight:600;">Program studi</dt><dd class="col-sm-8"><?= Html::encode($dosen->prodi->nama ?? '-') ?></dd>
+                        <dt class="col-sm-4 muted" style="font-weight:600;">Email</dt><dd class="col-sm-8"><?= Html::encode($dosen->email ?? '-') ?></dd>
                     </dl>
                 <?php else: ?>
-                    <p class="text-muted mb-0">Profil dosen belum terhubung dengan akun ini.</p>
+                    <p class="muted mb-0">Profil dosen belum terhubung dengan akun ini.</p>
                 <?php endif; ?>
             </div>
         </div>
     </div>
 
-    <div class="col-md-4">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3><?= $jadwal ?></h3>
-                <p>Jadwal Mengajar</p>
-            </div>
-            <div class="icon"><i data-lucide="clock"></i></div>
-            <?= Html::a('Lihat Jadwal <i data-lucide="arrow-right"></i>', ['dosen/jadwal'], ['class' => 'small-box-footer']) ?>
+    <div class="col-lg-4">
+        <div class="stat-card mb-3">
+            <p class="stat-label">Jadwal mengajar</p>
+            <p class="stat-value"><?= $jadwal ?></p>
+            <p class="stat-foot">Mata kuliah aktif</p>
         </div>
-        <div class="small-box bg-success">
+    </div>
+</div>
+
+<div class="row mt-1">
+    <div class="col-12 col-sm-4">
+        <div class="small-box">
             <div class="inner">
-                <h3><i data-lucide="pen-line"></i></h3>
-                <p>Input Nilai</p>
+                <h3>Jadwal</h3>
+                <p>Jadwal mengajar</p>
             </div>
-            <div class="icon"><i data-lucide="bar-chart-3"></i></div>
-            <?= Html::a('Input Nilai <i data-lucide="arrow-right"></i>', ['dosen/nilai'], ['class' => 'small-box-footer']) ?>
+            <?= Html::a('Buka jadwal <i data-lucide="arrow-right"></i>', ['dosen/jadwal'], ['class' => 'small-box-footer']) ?>
         </div>
-        <div class="small-box bg-warning">
+    </div>
+    <div class="col-12 col-sm-4">
+        <div class="small-box">
             <div class="inner">
-                <h3><i data-lucide="check-square"></i></h3>
-                <p>Input Presensi</p>
+                <h3>Presensi</h3>
+                <p>Input kehadiran mahasiswa</p>
             </div>
-            <div class="icon"><i data-lucide="user-check"></i></div>
-            <?= Html::a('Input Presensi <i data-lucide="arrow-right"></i>', ['dosen/presensi'], ['class' => 'small-box-footer']) ?>
+            <?= Html::a('Input presensi <i data-lucide="arrow-right"></i>', ['dosen/presensi'], ['class' => 'small-box-footer']) ?>
+        </div>
+    </div>
+    <div class="col-12 col-sm-4">
+        <div class="small-box">
+            <div class="inner">
+                <h3>Nilai</h3>
+                <p>Input nilai mahasiswa</p>
+            </div>
+            <?= Html::a('Input nilai <i data-lucide="arrow-right"></i>', ['dosen/nilai'], ['class' => 'small-box-footer']) ?>
         </div>
     </div>
 </div>

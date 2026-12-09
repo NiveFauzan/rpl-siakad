@@ -8,12 +8,14 @@ use common\models\User;
 use common\models\Mahasiswa;
 use common\models\Dosen;
 
-\hail812\adminlte3\assets\AdminLteAsset::register($this);
-\hail812\adminlte3\assets\FontAwesomeAsset::register($this);
-$this->registerCssFile('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap');
-$this->registerCssFile('@web/css/site.css');
+\frontend\assets\DesignAsset::register($this);
+$this->registerCssFile('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
 $this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
-$this->registerJs('lucide.createIcons();', \yii\web\View::POS_END);
+$this->registerJs(<<<JS
+lucide.createIcons();
+var t = document.getElementById('sidebar-toggle');
+if (t) { t.addEventListener('click', function (e) { e.preventDefault(); document.body.classList.toggle('sidebar-open'); }); }
+JS, \yii\web\View::POS_END);
 
 $user = Yii::$app->user->identity;
 $displayName = $user instanceof User ? $user->getDisplayName() : 'Tamu';
@@ -37,55 +39,22 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php $this->registerCsrfMetaTags() ?>
-    <title><?= Html::encode($this->title) ?> | SIAKAD</title>
+    <title><?= Html::encode($this->title) ?> · SIAKAD</title>
     <?php $this->head() ?>
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition">
 <?php $this->beginBody() ?>
 <div class="wrapper">
 
-    <!-- Navbar -->
-    <nav class="main-header navbar navbar-expand">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i data-lucide="menu"></i></a>
-            </li>
-            <li class="nav-item d-none d-sm-inline-block">
-                <span class="nav-link font-weight-bold">Portal Akademik</span>
-            </li>
-        </ul>
-
-        <ul class="navbar-nav ml-auto">
-            <li class="nav-item dropdown">
-                <a class="nav-link d-flex align-items-center" data-toggle="dropdown" href="#">
-                    <span class="avatar-circle avatar-circle-sm mr-2"><?= Html::encode($initial) ?></span>
-                    <span class="d-none d-sm-inline-block mr-2"><?= Html::encode($displayName) ?></span>
-                    <i data-lucide="chevron-down" class="small"></i>
-                </a>
-                <div class="dropdown-menu dropdown-menu-right">
-                    <span class="dropdown-header text-muted"><?= $roleLabel ?></span>
-                    <div class="dropdown-divider"></div>
-                    <?= Html::a('<i data-lucide="log-out" class="mr-2"></i>Keluar', ['/site/logout'], ['data-method' => 'post', 'class' => 'dropdown-item d-flex align-items-center']) ?>
-                </div>
-            </li>
-        </ul>
-    </nav>
-    <!-- /.navbar -->
-
-    <!-- Main Sidebar -->
-    <aside class="main-sidebar elevation-1">
+    <!-- Sidebar -->
+    <aside class="main-sidebar">
         <a href="<?= Yii::$app->homeUrl ?>" class="brand-link">
-            <span class="brand-logo"><i data-lucide="graduation-cap"></i></span>
-            <span class="brand-text">SIAKAD</span>
+            <span class="brand-mark"></span>
+            <span>
+                <span class="brand-text">SIAKAD</span>
+                <span class="brand-sub">Portal Akademik</span>
+            </span>
         </a>
-
-        <div class="user-panel">
-            <div class="avatar-circle"><?= Html::encode($initial) ?></div>
-            <div class="info">
-                <div class="name"><?= Html::encode($displayName) ?></div>
-                <div class="role"><?= $roleLabel ?><?= $profil ? ' · ' . Html::encode($role === 'dosen' ? $profil->nidn : $profil->nim) : '' ?></div>
-            </div>
-        </div>
 
         <nav class="sidebar">
             <ul class="nav flex-column">
@@ -97,47 +66,61 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
 
                 <?php if ($role === 'dosen'): ?>
                     <li class="nav-header">Perkuliahan</li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/jadwal']) ?>"><i data-lucide="clock"></i> Jadwal Mengajar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/presensi']) ?>"><i data-lucide="calendar-check"></i> Input Presensi</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/nilai']) ?>"><i data-lucide="pen-line"></i> Input Nilai</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/jadwal']) ?>"><i data-lucide="clock"></i> Jadwal mengajar</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/presensi']) ?>"><i data-lucide="calendar-check"></i> Input presensi</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/nilai']) ?>"><i data-lucide="pen-line"></i> Input nilai</a></li>
                 <?php else: ?>
                     <li class="nav-header">Akademik</li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/krs']) ?>"><i data-lucide="clipboard-list"></i> Pengisian KRS</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/jadwal']) ?>"><i data-lucide="calendar-days"></i> Jadwal Kuliah</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/nilai']) ?>"><i data-lucide="bar-chart-3"></i> Nilai</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/presensi']) ?>"><i data-lucide="check-square"></i> Presensi</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/krs']) ?>"><i data-lucide="clipboard-list"></i> Pengisian KRS</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/jadwal']) ?>"><i data-lucide="calendar-days"></i> Jadwal kuliah</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/nilai']) ?>"><i data-lucide="bar-chart-3"></i> Nilai</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/presensi']) ?>"><i data-lucide="check-square"></i> Presensi</a></li>
                 <?php endif; ?>
             </ul>
         </nav>
+
+        <div class="user-panel">
+            <div class="avatar-circle"><?= Html::encode($initial) ?></div>
+            <div>
+                <div class="name"><?= Html::encode($displayName) ?></div>
+                <div class="role"><?= $roleLabel ?><?= $profil ? ' · ' . Html::encode($role === 'dosen' ? $profil->nidn : $profil->nim) : '' ?></div>
+            </div>
+        </div>
     </aside>
 
     <!-- Content Wrapper -->
     <div class="content-wrapper">
+        <nav class="main-header navbar navbar-expand">
+            <ul class="navbar-nav">
+                <li class="nav-item d-lg-none">
+                    <a class="nav-link" id="sidebar-toggle" href="#"><i data-lucide="menu"></i></a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link d-flex align-items-center" data-toggle="dropdown" href="#">
+                        <span class="avatar-circle-sm mr-2"><?= Html::encode($initial) ?></span>
+                        <span class="mr-2 d-none d-sm-inline-block font-weight-600"><?= Html::encode($displayName) ?></span>
+                        <i data-lucide="chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <span class="dropdown-header text-muted"><?= $roleLabel ?></span>
+                        <div class="dropdown-divider"></div>
+                        <?= Html::a('<i data-lucide="log-out" class="mr-2"></i>Keluar', ['/site/logout'], ['data-method' => 'post', 'class' => 'dropdown-item d-flex align-items-center']) ?>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
         <section class="content-header">
             <div class="container-fluid">
-                <div class="row align-items-center mb-2">
-                    <div class="col-sm-6">
+                <div class="d-flex align-items-center justify-content-between flex-wrap">
+                    <div>
                         <h1><?= Html::encode($this->title) ?></h1>
-                    </div>
-                    <div class="col-sm-6">
                         <?php if (isset($this->params['breadcrumbs'])): ?>
                             <?= \yii\widgets\Breadcrumbs::widget([
-                                'tag' => 'ol',
-                                'class' => 'breadcrumb float-sm-right',
+                                'tag' => 'nav',
+                                'class' => 'breadcrumb',
                                 'homeLink' => ['label' => 'Beranda', 'url' => ['site/index']],
                                 'links' => $this->params['breadcrumbs'] ?? [],
                             ]) ?>
@@ -161,14 +144,12 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
                 <?= $content ?>
             </div>
         </section>
-    </div>
-    <!-- /.content-wrapper -->
 
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="float-right d-none d-sm-inline">Kelompok 3 - RPL</div>
-        <strong>&copy; <?= date('Y') ?> SIAKAD.</strong> Sistem Informasi Akademik.
-    </footer>
+        <footer class="main-footer" style="background:transparent;border:none;padding:1rem 1.75rem;color:var(--faint);font-size:0.78rem;">
+            <div class="float-right d-none d-sm-inline">Kelompok 3 · RPL</div>
+            SIAKAD &copy; <?= date('Y') ?>
+        </footer>
+    </div>
 </div>
 
 <?php $this->endBody() ?>
