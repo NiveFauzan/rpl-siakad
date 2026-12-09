@@ -1,0 +1,40 @@
+@startuml deployment_diagram
+skinparam nodeStyle rectangle
+
+actor "Pengguna\n(Mahasiswa / Dosen / Admin)" as User
+
+node "Client" {
+  component "Browser\n(HTML, CSS, JS)" as Browser
+}
+
+node "Application Server" {
+  component "Apache HTTP Server" as Apache
+  component "PHP 8.2" as PHP
+  component "Yii2 Framework (MVC)" as Yii2
+  component "RBAC (DbManager)" as RBAC
+}
+
+node "Database Server" {
+  database "MySQL Server\n(rpl-siakad)" as MySQL
+}
+
+cloud "Jaringan Komunikasi\n(HTTP/HTTPS)" as Net
+
+User --> Browser
+Browser --> Net : request HTTP
+Net --> Apache : meneruskan request
+Apache --> PHP : eksekusi script
+PHP --> Yii2 : routing MVC
+Yii2 --> RBAC : cek hak akses
+Yii2 --> Net : query SQL
+Net --> MySQL : koneksi database
+MySQL --> Net : hasil query
+Net --> Yii2 : hasil data
+Yii2 --> PHP : render view
+PHP --> Apache : output HTML
+Apache --> Net : response HTTP
+Net --> Browser : tampilkan halaman
+
+note bottom of Apache : Modul PHP (mod_php)\nmenjalankan entry script
+note bottom of MySQL : XAMPP\n(host: localhost, port 3306)
+@enduml

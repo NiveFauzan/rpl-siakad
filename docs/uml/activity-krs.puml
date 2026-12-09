@@ -1,0 +1,27 @@
+@startuml activity_krs
+start
+:Mhs memilih menu "Pengisian KRS";
+:Menampilkan daftar mata kuliah tersedia;
+if (KRS masih Draft?) then (ya)
+  :Menampilkan mata kuliah sesuai prodi & semester;
+  :Mhs memilih mata kuliah;
+  :Sistem menambah ke KRS;
+  if (Selesai memilih?) then (tidak)
+    :Kembali memilih mata kuliah;
+  else (ya)
+    :Mhs menekan "Ajukan KRS";
+    :Sistem mengubah status menjadi Diajukan;
+    :Admin/Kaprodi memverifikasi KRS;
+    if (KRS disetujui?) then (ya)
+      :Status KRS = Disetujui;
+      :Jadwal kuliah tersedia bagi mahasiswa;
+    else (tidak)
+      :Status KRS = Ditolak;
+      :Mhs memperbaiki KRS;
+    endif
+  endif
+else (tidak)
+  :Tampilkan status KRS saat ini;
+endif
+stop
+@enduml

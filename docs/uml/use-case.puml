@@ -1,0 +1,55 @@
+@startuml use_case
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Admin Akademik" as Admin
+actor "Kaprodi" as Kaprodi
+actor "Dosen" as Dosen
+actor "Mahasiswa" as Mhs
+
+rectangle "Sistem Informasi Akademik (SIAKAD)" {
+  usecase "Login" as UC1
+  usecase "Kelola Data Mahasiswa" as UC2
+  usecase "Kelola Data Dosen" as UC3
+  usecase "Kelola Mata Kuliah" as UC4
+  usecase "Kelola Jadwal Perkuliahan" as UC5
+  usecase "Kelola Pengguna" as UC6
+  usecase "Verifikasi KRS" as UC7
+  usecase "Mengisi KRS" as UC8
+  usecase "Lihat Jadwal" as UC9
+  usecase "Lihat Nilai" as UC10
+  usecase "Input Nilai" as UC11
+  usecase "Input Presensi" as UC12
+  usecase "Lihat Laporan Akademik" as UC13
+}
+
+Admin --> UC1
+Kaprodi --> UC1
+Dosen --> UC1
+Mhs --> UC1
+
+Admin --> UC2
+Kaprodi --> UC2
+Admin --> UC3
+Kaprodi --> UC3
+Admin --> UC4
+Kaprodi --> UC4
+Admin --> UC5
+Kaprodi --> UC5
+Admin --> UC6
+Admin --> UC7
+Kaprodi --> UC7
+Mhs --> UC8
+Mhs --> UC9
+Dosen --> UC9
+Mhs --> UC10
+Dosen --> UC11
+Dosen --> UC12
+Admin --> UC13
+Kaprodi --> UC13
+
+UC8 ..> UC7 : <<include>> hasil KRS diajukan
+UC7 ..> UC9 : <<extend>> jadwal dari KRS disetujui
+UC11 ..> UC10 : <<include>> nilai tampil ke mahasiswa
+@enduml

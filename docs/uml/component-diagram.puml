@@ -1,0 +1,45 @@
+@startuml component_diagram
+skinparam componentStyle rectangle
+
+package "SIAKAD" {
+  [Modul Autentikasi] as Auth <<component>>
+  [Modul Pengelolaan Data] as Data <<component>>
+  [Modul Transaksi] as Transaksi <<component>>
+  [Modul Pelaporan] as Laporan <<component>>
+}
+
+package "Database" {
+  database "MySQL\n(rpl-siakad)" as DB
+}
+
+[Admin Akademik] as Admin <<actor>>
+[Kaprodi] as Kaprodi <<actor>>
+[Dosen] as Dosen <<actor>>
+[Mahasiswa] as Mhs <<actor>>
+
+Admin --> Auth
+Kaprodi --> Auth
+Dosen --> Auth
+Mhs --> Auth
+
+Admin --> Data
+Kaprodi --> Data
+
+Mhs --> Transaksi
+Dosen --> Transaksi
+Admin --> Transaksi
+Kaprodi --> Transaksi
+
+Admin --> Laporan
+Kaprodi --> Laporan
+
+Auth --> DB : query user & RBAC
+Data --> DB : CRUD master data
+Transaksi --> DB : KRS, nilai, presensi
+Laporan --> DB : rekap & agregasi
+
+note bottom of Auth : Login, logout, RBAC role\n(admin, kaprodi, dosen, mahasiswa)
+note bottom of Data : Prodi, mahasiswa, dosen,\nmata kuliah, jadwal, tahun ajaran
+note bottom of Transaksi : Pengisian KRS, verifikasi KRS,\ninput nilai, input presensi
+note bottom of Laporan : Rekap nilai, presensi,\ndan data akademik
+@enduml

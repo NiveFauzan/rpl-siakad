@@ -1,0 +1,31 @@
+@startuml sequence_nilai_bce
+' Sequence Diagram - Input Nilai (konsep Boundary-Control-Entity)
+
+actor "Dosen" as D
+boundary "Halaman Input Nilai\n(Boundary)" as B
+control "DosenController\n(Control)" as C
+entity "Nilai\n(Entity)" as E
+entity "Jadwal\n(Entity)" as J
+database "Database" as DB
+
+D -> B : pilih jadwal (mata kuliah)
+B -> C : actionNilai(jadwal_id)
+C -> J : cari jadwal & mahasiswa terdaftar
+J -> DB : SELECT mahasiswa (via KRS)
+DB --> J : daftar mahasiswa
+C -> E : cari nilai yang sudah ada
+E -> DB : SELECT nilai WHERE jadwal_id
+DB --> E : data nilai
+C --> B : render form nilai
+B --> D : tampilkan tabel mahasiswa + nilai
+
+D -> B : masukkan nilai angka
+B -> C : submit nilai[]
+loop tiap mahasiswa
+  C -> E : hitung nilai huruf dari angka
+  E -> DB : INSERT/UPDATE nilai
+  DB --> E : berhasil
+end
+C --> B : flash "nilai tersimpan"
+B --> D : tampilkan nilai terupdate
+@enduml

@@ -1,0 +1,117 @@
+@startuml class_diagram
+skinparam classAttributeIconSize 0
+
+class User {
+  +id : int
+  +username : string
+  +nama : string
+  +email : string
+  +status : int
+  +validatePassword(p) : bool
+  +getPrimaryRole() : string
+}
+
+class Prodi {
+  +id : int
+  +kode : string
+  +nama : string
+  +jenjang : string
+}
+
+class Mahasiswa {
+  +id : int
+  +user_id : int
+  +nim : string
+  +nama : string
+  +prodi_id : int
+  +angkatan : int
+  +semester : int
+}
+
+class Dosen {
+  +id : int
+  +user_id : int
+  +nidn : string
+  +nama : string
+  +prodi_id : int
+}
+
+class TahunAjaran {
+  +id : int
+  +nama : string
+  +semester : string
+  +status : string
+}
+
+class MataKuliah {
+  +id : int
+  +kode : string
+  +nama : string
+  +sks : int
+  +semester : int
+  +prodi_id : int
+}
+
+class Jadwal {
+  +id : int
+  +mata_kuliah_id : int
+  +dosen_id : int
+  +tahun_ajaran_id : int
+  +kelas : string
+  +hari : string
+  +jam_mulai : time
+  +jam_selesai : time
+  +ruang : string
+}
+
+class Krs {
+  +id : int
+  +nomor : string
+  +mahasiswa_id : int
+  +tahun_ajaran_id : int
+  +semester : int
+  +status : string
+}
+
+class KrsDetail {
+  +id : int
+  +krs_id : int
+  +jadwal_id : int
+}
+
+class Nilai {
+  +id : int
+  +mahasiswa_id : int
+  +jadwal_id : int
+  +mata_kuliah_id : int
+  +nilai_angka : decimal
+  +nilai_huruf : string
+}
+
+class Presensi {
+  +id : int
+  +jadwal_id : int
+  +mahasiswa_id : int
+  +pertemuan_ke : int
+  +tanggal : date
+  +status : string
+}
+
+User "1" -- "0..1" Mahasiswa : user_id
+User "1" -- "0..1" Dosen : user_id
+Prodi "1" -- "*" Mahasiswa : prodi_id
+Prodi "1" -- "*" Dosen : prodi_id
+Prodi "1" -- "*" MataKuliah : prodi_id
+MataKuliah "1" -- "*" Jadwal : mata_kuliah_id
+Dosen "1" -- "*" Jadwal : dosen_id
+TahunAjaran "1" -- "*" Jadwal : tahun_ajaran_id
+Mahasiswa "1" -- "*" Krs : mahasiswa_id
+TahunAjaran "1" -- "*" Krs : tahun_ajaran_id
+Krs "1" -- "*" KrsDetail : krs_id
+Jadwal "1" -- "*" KrsDetail : jadwal_id
+Jadwal "1" -- "*" Nilai : jadwal_id
+Mahasiswa "1" -- "*" Nilai : mahasiswa_id
+MataKuliah "1" -- "*" Nilai : mata_kuliah_id
+Jadwal "1" -- "*" Presensi : jadwal_id
+Mahasiswa "1" -- "*" Presensi : mahasiswa_id
+@enduml

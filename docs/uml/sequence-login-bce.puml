@@ -1,0 +1,26 @@
+@startuml sequence_login_bce
+' Sequence Diagram - Login (konsep Boundary-Control-Entity)
+
+actor "Pengguna" as U
+boundary "UI Login\n(Boundary)" as B
+control "AuthController\n(Control)" as C
+entity "User\n(Entity)" as E
+database "Database\n(auth_item, user)" as DB
+
+U -> B : masukkan username & password
+B -> C : submitLogin(username, password)
+C -> E : findByUsername(username)
+E -> DB : SELECT * FROM user WHERE username=?
+DB --> E : data user
+E --> C : objek User
+C -> E : validatePassword(password)
+E --> C : valid / tidak
+alt password valid
+  C -> DB : simpan session login
+  C --> B : redirect sesuai role
+  B --> U : tampilkan dashboard
+else password salah
+  C --> B : pesan "username/password salah"
+  B --> U : tampilkan error
+end
+@enduml

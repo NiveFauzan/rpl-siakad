@@ -1,0 +1,41 @@
+@startuml sequence_krs_bce
+' Sequence Diagram - Pengisian KRS (konsep Boundary-Control-Entity)
+
+actor "Mahasiswa" as M
+boundary "Halaman KRS\n(Boundary)" as B
+control "MahasiswaController\n(Control)" as C
+entity "Krs / KrsDetail\n(Entity)" as E
+entity "Jadwal\n(Entity)" as J
+database "Database" as DB
+
+M -> B : buka menu Pengisian KRS
+B -> C : actionKrs()
+C -> E : cari KRS aktif (mahasiswa, tahun ajaran)
+E -> DB : SELECT krs WHERE mahasiswa_id & tahun_ajaran
+DB --> E : data KRS / kosong
+alt KRS belum ada
+  C -> E : buat KRS baru (draft)
+  E -> DB : INSERT krs
+end
+C -> J : daftar jadwal tersedia (prodi, semester)
+J -> DB : SELECT jadwal JOIN mata_kuliah
+DB --> J : daftar jadwal
+C --> B : render daftar KRS + jadwal tersedia
+B --> M : tampilkan halaman KRS
+
+M -> B : pilih mata kuliah (ambil)
+B -> C : actionTambahMatkul(jadwal_id)
+C -> E : tambah KrsDetail
+E -> DB : INSERT krs_detail
+DB --> E : berhasil
+C --> B : flash "berhasil ditambahkan"
+B --> M : tampilkan KRS terupdate
+
+M -> B : klik "Ajukan KRS"
+B -> C : actionSubmit()
+C -> E : ubah status = submitted
+E -> DB : UPDATE krs SET status
+DB --> E : berhasil
+C --> B : flash "KRS diajukan"
+B --> M : tampilkan status Diajukan
+@enduml
