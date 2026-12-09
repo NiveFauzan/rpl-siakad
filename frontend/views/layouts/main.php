@@ -38,7 +38,11 @@ if ($user instanceof User && $role !== null) {
 }
 
 $controllerId = Yii::$app->controller->id ?? '';
+$actionId = Yii::$app->controller->action->id ?? '';
 $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'active' : '';
+$isActiveRoute = fn (string $controller, string $action = ''): string => (
+    $controllerId === $controller && ($action === '' || $actionId === $action)
+) ? 'active' : '';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -68,22 +72,22 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
         <nav class="sidebar">
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link <?= $isActive(['site']) ?>" href="<?= \yii\helpers\Url::to(['site/index']) ?>">
+                    <a class="nav-link <?= $isActiveRoute('site', 'index') ?>" href="<?= \yii\helpers\Url::to(['site/index']) ?>">
                         <i data-lucide="layout-dashboard"></i> Dashboard
                     </a>
                 </li>
 
                 <?php if ($role === 'dosen'): ?>
                     <li class="nav-header">Perkuliahan</li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/jadwal']) ?>"><i data-lucide="clock"></i> Jadwal mengajar</a></li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/presensi']) ?>"><i data-lucide="calendar-check"></i> Input presensi</a></li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['dosen']) ?>" href="<?= \yii\helpers\Url::to(['dosen/nilai']) ?>"><i data-lucide="pen-line"></i> Input nilai</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('dosen', 'jadwal') ?>" href="<?= \yii\helpers\Url::to(['dosen/jadwal']) ?>"><i data-lucide="clock"></i> Jadwal mengajar</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('dosen', 'presensi') ?>" href="<?= \yii\helpers\Url::to(['dosen/presensi']) ?>"><i data-lucide="calendar-check"></i> Input presensi</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('dosen', 'nilai') ?>" href="<?= \yii\helpers\Url::to(['dosen/nilai']) ?>"><i data-lucide="pen-line"></i> Input nilai</a></li>
                 <?php else: ?>
                     <li class="nav-header">Akademik</li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/krs']) ?>"><i data-lucide="clipboard-list"></i> Pengisian KRS</a></li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/jadwal']) ?>"><i data-lucide="calendar-days"></i> Jadwal kuliah</a></li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/nilai']) ?>"><i data-lucide="bar-chart-3"></i> Nilai</a></li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['mahasiswa']) ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/presensi']) ?>"><i data-lucide="check-square"></i> Presensi</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('mahasiswa', 'krs') ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/krs']) ?>"><i data-lucide="clipboard-list"></i> Pengisian KRS</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('mahasiswa', 'jadwal') ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/jadwal']) ?>"><i data-lucide="calendar-days"></i> Jadwal kuliah</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('mahasiswa', 'nilai') ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/nilai']) ?>"><i data-lucide="bar-chart-3"></i> Nilai</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('mahasiswa', 'presensi') ?>" href="<?= \yii\helpers\Url::to(['mahasiswa/presensi']) ?>"><i data-lucide="check-square"></i> Presensi</a></li>
                 <?php endif; ?>
             </ul>
         </nav>

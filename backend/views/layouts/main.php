@@ -37,7 +37,11 @@ $roleLabel = match ($role) {
 $initial = $displayName !== '' ? mb_substr($displayName, 0, 1) : 'S';
 
 $controllerId = Yii::$app->controller->id ?? '';
+$actionId = Yii::$app->controller->action->id ?? '';
 $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'active' : '';
+$isActiveRoute = fn (string $controller, string $action = ''): string => (
+    $controllerId === $controller && ($action === '' || $actionId === $action)
+) ? 'active' : '';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -67,7 +71,7 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
         <nav class="sidebar">
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link <?= $isActive(['site']) ?>" href="<?= \yii\helpers\Url::to(['site/index']) ?>">
+                    <a class="nav-link <?= $isActiveRoute('site', 'index') ?>" href="<?= \yii\helpers\Url::to(['site/index']) ?>">
                         <i data-lucide="layout-dashboard"></i> Dashboard
                     </a>
                 </li>
@@ -85,8 +89,8 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
                     <li class="nav-item"><a class="nav-link <?= $isActive(['krs']) ?>" href="<?= \yii\helpers\Url::to(['krs/index']) ?>"><i data-lucide="clipboard-check"></i> Verifikasi KRS</a></li>
 
                     <li class="nav-header">Laporan</li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['laporan']) ?>" href="<?= \yii\helpers\Url::to(['laporan/nilai']) ?>"><i data-lucide="bar-chart-3"></i> Rekap nilai</a></li>
-                    <li class="nav-item"><a class="nav-link <?= $isActive(['laporan']) ?>" href="<?= \yii\helpers\Url::to(['laporan/presensi']) ?>"><i data-lucide="check-square"></i> Rekap presensi</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('laporan', 'nilai') ?>" href="<?= \yii\helpers\Url::to(['laporan/nilai']) ?>"><i data-lucide="bar-chart-3"></i> Rekap nilai</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $isActiveRoute('laporan', 'presensi') ?>" href="<?= \yii\helpers\Url::to(['laporan/presensi']) ?>"><i data-lucide="check-square"></i> Rekap presensi</a></li>
                 <?php endif; ?>
 
                 <?php if ($role === 'admin'): ?>
