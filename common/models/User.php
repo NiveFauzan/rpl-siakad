@@ -15,6 +15,7 @@ use yii\web\IdentityInterface;
  *
  * @property int $id
  * @property string $username
+ * @property string|null $nama
  * @property string $password_hash
  * @property string|null $password_reset_token
  * @property string $verification_token
@@ -214,5 +215,44 @@ class User extends ActiveRecord implements IdentityInterface
     public function removePasswordResetToken(): void
     {
         $this->password_reset_token = null;
+    }
+
+    /**
+     * Mengembalikan daftar nama role (RBAC) milik user.
+     *
+     * @return string[]
+     */
+    public function getRoleNames(): array
+    {
+        $auth = Yii::$app->authManager;
+        $roles = $auth->getRolesByUser($this->id);
+
+        return array_keys($roles);
+    }
+
+    /**
+     * Mengembalikan nama role utama (pertama) milik user.
+     */
+    public function getPrimaryRole(): ?string
+    {
+        $roles = $this->getRoleNames();
+
+        return $roles[0] ?? null;
+    }
+
+    /**
+     * Mengecek apakah user memiliki role tertentu.
+     */
+    public function hasRole(string $role): bool
+    {
+        return in_array($role, $this->getRoleNames(), true);
+    }
+
+    /**
+     * Mengembalikan nama tampilan user (nama lengkap / username).
+     */
+    public function getDisplayName(): string
+    {
+        return $this->nama !== null && $this->nama !== '' ? $this->nama : $this->username;
     }
 }
