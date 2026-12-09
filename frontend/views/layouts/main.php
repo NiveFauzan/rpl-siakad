@@ -12,9 +12,18 @@ use common\models\Dosen;
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
 $this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
 $this->registerJs(<<<JS
-lucide.createIcons();
 var t = document.getElementById('sidebar-toggle');
-if (t) { t.addEventListener('click', function (e) { e.preventDefault(); document.body.classList.toggle('sidebar-open'); }); }
+if (t) {
+    t.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (window.innerWidth >= 992) {
+            document.body.classList.toggle('sidebar-collapsed');
+        } else {
+            document.body.classList.toggle('sidebar-open');
+        }
+    });
+}
+if (window.lucide) { lucide.createIcons(); }
 JS, \yii\web\View::POS_END);
 
 $user = Yii::$app->user->identity;
@@ -92,8 +101,8 @@ $isActive = fn (array $ids): string => in_array($controllerId, $ids, true) ? 'ac
     <div class="content-wrapper">
         <nav class="main-header navbar navbar-expand">
             <ul class="navbar-nav">
-                <li class="nav-item d-lg-none">
-                    <a class="nav-link" id="sidebar-toggle" href="#"><i data-lucide="menu"></i></a>
+                <li class="nav-item">
+                    <a class="nav-link" id="sidebar-toggle" href="#" title="Sembunyikan/tampilkan menu"><i data-lucide="menu"></i></a>
                 </li>
             </ul>
             <ul class="navbar-nav ml-auto">

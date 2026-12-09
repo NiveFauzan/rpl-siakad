@@ -16,10 +16,9 @@ use yii\web\AssetBundle;
  */
 class DesignAsset extends AssetBundle
 {
-    public $basePath = '@webroot';
-    public $baseUrl = '@web';
+    public $sourcePath = '@webroot/css';
     public $css = [
-        'css/site.css',
+        'site.css',
     ];
     public $depends = [
         AdminLteAsset::class,
