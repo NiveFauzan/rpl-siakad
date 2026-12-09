@@ -739,40 +739,28 @@ label, .control-label {
 }
 
 /* Breadcrumb terpisah dari h1, tampil sebagai baris kecil */
-/* Breadcrumb: satu baris biasa, bukan list bernomor */
-.breadcrumb.page-breadcrumb {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: baseline;
-    list-style: none;
-    counter-reset: none;
+/* Breadcrumb: plain text, satu baris, tanpa ol/li */
+.page-breadcrumb {
+    display: block;
     margin: 0.25rem 0 0;
     padding: 0;
     min-height: 1.25rem;
-    height: 1.25rem;
     line-height: 1.25rem;
     white-space: nowrap;
+    font-size: 0.78rem;
+    color: var(--faint);
 }
 
-.breadcrumb.page-breadcrumb::before,
-.breadcrumb.page-breadcrumb::marker,
-.breadcrumb.page-breadcrumb .breadcrumb-item::marker {
-    content: none;
-    display: none;
+.page-breadcrumb a {
+    color: var(--muted);
 }
 
-.breadcrumb.page-breadcrumb .breadcrumb-item {
+.page-breadcrumb a:hover {
+    color: var(--accent);
+}
+
+.page-breadcrumb .breadcrumb-separator {
     display: inline;
-    float: none;
-    margin: 0;
-    padding: 0;
-    line-height: 1.25rem;
-}
-
-.breadcrumb.page-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-    content: '›';
-    display: inline;
-    float: none;
     padding: 0 0.45rem;
     color: var(--faint);
 }

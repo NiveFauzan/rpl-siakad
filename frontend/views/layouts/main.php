@@ -130,15 +130,27 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
                 <div class="page-heading">
                     <h1><?= Html::encode($this->title) ?></h1>
                     <?php if (isset($this->params['breadcrumbs'])): ?>
-                        <?= \yii\widgets\Breadcrumbs::widget([
-                            'tag' => 'ol',
-                            'class' => 'breadcrumb page-breadcrumb',
-                            'itemTemplate' => "<li class=\"breadcrumb-item\">{link}</li>\n",
-                            'activeItemTemplate' => "<li class=\"breadcrumb-item active\" aria-current=\"page\"><span>{link}</span></li>\n",
-                            'homeLink' => ['label' => 'Beranda', 'url' => ['site/index']],
-                            'links' => $this->params['breadcrumbs'] ?? [],
-                            'options' => ['aria-label' => 'Breadcrumb'],
-                        ]) ?>
+                        <?php
+                        $breadcrumbLinks = $this->params['breadcrumbs'] ?? [];
+                        if (!empty($breadcrumbLinks)):
+                            $breadcrumbItems = [];
+                            $breadcrumbItems[] = \yii\helpers\Html::a('Beranda', ['site/index']);
+                            $lastIndex = count($breadcrumbLinks) - 1;
+                            foreach ($breadcrumbLinks as $i => $link) {
+                                if (is_array($link)) {
+                                    $label = $link['label'] ?? '';
+                                    $breadcrumbItems[] = $i === $lastIndex
+                                        ? \yii\helpers\Html::encode($label)
+                                        : \yii\helpers\Html::a($label, $link['url'] ?? '#');
+                                } else {
+                                    $breadcrumbItems[] = $i === $lastIndex
+                                        ? \yii\helpers\Html::encode((string) $link)
+                                        : \yii\helpers\Html::a((string) $link, '#');
+                                }
+                            }
+                        ?>
+                            <div class="page-breadcrumb" aria-label="Breadcrumb"><?= implode('<span class="breadcrumb-separator">›</span>', $breadcrumbItems) ?></div>
+                        <?php endif; ?>
                     <?php endif; ?>
                 </div>
             </div>
