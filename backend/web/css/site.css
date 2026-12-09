@@ -1194,6 +1194,77 @@ label, .control-label {
 .list-group-flush .list-group-item:first-child { border-top: none; }
 .list-group-flush .list-group-item:last-child { border-bottom: none; }
 
+/* Profile identity di dashboard dosen/mahasiswa */
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.profile-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.profile-identity-copy {
+    min-width: 0;
+}
+
+.profile-name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.profile-subtitle {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.profile-list {
+    display: grid;
+    gap: 8px;
+}
+
+.profile-list-row {
+    display: grid;
+    grid-template-columns: minmax(115px, 150px) 10px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 4px;
+    font-size: 0.86rem;
+}
+
+.profile-list-row dt {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.profile-colon {
+    color: var(--muted);
+    text-align: center;
+}
+
+.profile-list-row dd {
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
 .text-danger { color: var(--danger) !important; }
 
 .error-page > .headline {

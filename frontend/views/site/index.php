@@ -19,17 +19,31 @@ $this->title = 'Dashboard';
             </div>
             <div class="card-body">
                 <?php if ($mahasiswa): ?>
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="avatar-circle mr-3" style="width:46px;height:46px;font-size:1.2rem;"><?= Html::encode(mb_substr($mahasiswa->nama, 0, 1)) ?></div>
-                        <div>
-                            <div style="font-family:var(--font-serif);font-size:1.2rem;font-weight:500;color:var(--ink);"><?= Html::encode($mahasiswa->nama) ?></div>
-                            <div class="muted" style="font-size:0.85rem;"><?= Html::encode($mahasiswa->nim) ?></div>
+                    <div class="profile-identity">
+                        <div class="profile-avatar" aria-label="Foto profil">
+                            <?= Html::encode(mb_substr($mahasiswa->nama, 0, 1, 'UTF-8')) ?>
+                        </div>
+                        <div class="profile-identity-copy">
+                            <div class="profile-name"><?= Html::encode($mahasiswa->nama) ?></div>
+                            <div class="profile-subtitle"><?= Html::encode($mahasiswa->nim) ?></div>
                         </div>
                     </div>
-                    <dl class="row mb-0">
-                        <dt class="col-sm-4 muted" style="font-weight:600;">Program studi</dt><dd class="col-sm-8"><?= Html::encode($mahasiswa->prodi->nama ?? '-') ?></dd>
-                        <dt class="col-sm-4 muted" style="font-weight:600;">Angkatan</dt><dd class="col-sm-8"><?= Html::encode($mahasiswa->angkatan) ?></dd>
-                        <dt class="col-sm-4 muted" style="font-weight:600;">Semester</dt><dd class="col-sm-8"><?= Html::encode($mahasiswa->semester) ?></dd>
+                    <dl class="profile-list mb-0">
+                        <div class="profile-list-row">
+                            <dt>Program studi</dt>
+                            <span class="profile-colon">:</span>
+                            <dd><?= Html::encode($mahasiswa->prodi->nama ?? '-') ?></dd>
+                        </div>
+                        <div class="profile-list-row">
+                            <dt>Angkatan</dt>
+                            <span class="profile-colon">:</span>
+                            <dd><?= Html::encode($mahasiswa->angkatan) ?></dd>
+                        </div>
+                        <div class="profile-list-row">
+                            <dt>Semester</dt>
+                            <span class="profile-colon">:</span>
+                            <dd><?= Html::encode($mahasiswa->semester) ?></dd>
+                        </div>
                     </dl>
                 <?php else: ?>
                     <p class="muted mb-0">Profil mahasiswa belum terhubung dengan akun ini.</p>

@@ -27,15 +27,25 @@ if (window.lucide) { lucide.createIcons(); }
 JS, \yii\web\View::POS_END);
 
 $user = Yii::$app->user->identity;
-$displayName = $user instanceof User ? $user->getDisplayName() : 'Tamu';
 $role = $user instanceof User ? $user->getPrimaryRole() : null;
 $roleLabel = $role === 'dosen' ? 'Dosen' : 'Mahasiswa';
-$initial = $displayName !== '' ? mb_substr($displayName, 0, 1) : 'S';
 
 $profil = null;
 if ($user instanceof User && $role !== null) {
     $profil = $role === 'dosen' ? Dosen::findByUserId($user->id) : Mahasiswa::findByUserId($user->id);
 }
+
+// Nama tampilan wajib berasal dari profil dosen/mahasiswa, bukan hanya tabel user.
+$displayName = 'Tamu';
+if ($profil instanceof Dosen) {
+    $displayName = $profil->namaLengkap;
+} elseif ($profil instanceof Mahasiswa) {
+    $displayName = $profil->nama;
+} elseif ($user instanceof User) {
+    $displayName = $user->getDisplayName();
+}
+
+$initial = mb_substr(trim($displayName), 0, 1, 'UTF-8') ?: 'S';
 
 $controllerId = Yii::$app->controller->id ?? '';
 $actionId = Yii::$app->controller->action->id ?? '';
