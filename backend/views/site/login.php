@@ -8,8 +8,14 @@ use yii\bootstrap4\ActiveForm;
 
 $this->title = 'Masuk · Admin & Kaprodi';
 ?>
-<div class="login-box">
-    <div class="login-logo mb-4">
+<div class="login-ambient" aria-hidden="true">
+    <span class="login-orb login-orb-one"></span>
+    <span class="login-orb login-orb-two"></span>
+    <span class="login-grid"></span>
+</div>
+
+<div class="login-shell login-shell-admin">
+    <aside class="login-showcase">
         <a href="<?= Yii::$app->homeUrl ?>" class="login-brand-link">
             <span class="brand-emblem brand-emblem-login" aria-hidden="true"><span class="brand-emblem-s">S</span></span>
             <span class="login-brand-copy">
@@ -17,36 +23,46 @@ $this->title = 'Masuk · Admin & Kaprodi';
                 <span class="login-brand-sub">Sistem Informasi Akademik</span>
             </span>
         </a>
-    </div>
 
-    <div class="card">
-        <div class="card-body login-card-body">
-            <p class="login-box-msg">Masuk sebagai Admin Akademik atau Kaprodi</p>
+        <div class="login-showcase-copy">
+            <p class="login-eyebrow">Portal administrasi</p>
+            <h1>Kelola akademik dengan lebih tertata.</h1>
+            <p>Data mahasiswa, dosen, jadwal, KRS, dan laporan dalam satu ruang kerja yang terintegrasi.</p>
+        </div>
 
-            <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
+        <p class="login-showcase-footer">Admin Akademik <span>·</span> Kaprodi</p>
+    </aside>
 
-            <?= $form->field($model, 'username', ['options' => ['class' => 'form-group']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Username'])
-                ->label(false) ?>
+    <main class="login-card-wrap">
+        <div class="login-card-head">
+            <p class="login-card-kicker">Masuk</p>
+            <h2>Selamat datang kembali</h2>
+            <p>Masuk sebagai Admin Akademik atau Kaprodi.</p>
+        </div>
 
-            <?= $form->field($model, 'password', ['options' => ['class' => 'form-group']])
-                ->passwordInput(['placeholder' => 'Password'])
-                ->label(false) ?>
+        <div class="login-card-body">
+            <?php $form = ActiveForm::begin(['id' => 'login-form', 'options' => ['class' => 'login-form']]); ?>
 
-            <div class="row align-items-center mt-2">
-                <div class="col-7">
-                    <?= $form->field($model, 'rememberMe')->checkbox() ?>
-                </div>
-                <div class="col-5">
-                    <?= Html::submitButton('Masuk', ['class' => 'btn btn-primary btn-block', 'name' => 'login-button']) ?>
-                </div>
+            <?= $form->field($model, 'username', [
+                'options' => ['class' => 'login-field'],
+                'inputOptions' => ['class' => 'form-control', 'autofocus' => true, 'placeholder' => 'Masukkan username'],
+            ])->label('Username') ?>
+
+            <?= $form->field($model, 'password', [
+                'options' => ['class' => 'login-field'],
+                'inputOptions' => ['class' => 'form-control', 'placeholder' => 'Masukkan password'],
+            ])->label('Password') ?>
+
+            <div class="login-form-actions">
+                <?= $form->field($model, 'rememberMe', ['options' => ['class' => 'login-remember']])->checkbox(['label' => 'Ingat saya']) ?>
+                <?= Html::submitButton('Masuk <span aria-hidden="true">→</span>', ['class' => 'btn login-submit', 'name' => 'login-button']) ?>
             </div>
 
             <?php ActiveForm::end(); ?>
 
-            <p class="mb-0 mt-4 text-muted small text-center">
-                Mahasiswa & dosen masuk lewat <a href="http://localhost/rpl-siakad/frontend/web/">portal akademik</a>.
+            <p class="login-alternate">
+                Mahasiswa & dosen masuk lewat <a href="http://localhost/rpl-siakad/frontend/web/">portal akademik</a>
             </p>
         </div>
-    </div>
+    </main>
 </div>
