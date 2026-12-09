@@ -54,7 +54,7 @@ class DosenController extends Controller
     public function actionJadwal(): string
     {
         $dosen = $this->getDosen();
-        $jadwal = Jadwal::find()->with(['mataKuliah', 'tahunAjaran'])->where(['dosen_id' => $dosen->id])->orderBy(['hari' => SORT_ASC, 'jam_mulai' => SORT_ASC])->all();
+        $jadwal = Jadwal::find()->with(['mataKuliah', 'tahunAjaran'])->where(['dosen_id' => $dosen->id])->orderBy([Jadwal::orderByHariExpression(), 'jam_mulai' => SORT_ASC])->all();
 
         return $this->render('jadwal', ['dosen' => $dosen, 'jadwal' => $jadwal]);
     }

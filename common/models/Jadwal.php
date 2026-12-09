@@ -84,4 +84,18 @@ class Jadwal extends ActiveRecord
     {
         return substr((string) $this->jam_mulai, 0, 5) . ' - ' . substr((string) $this->jam_selesai, 0, 5);
     }
+
+    /**
+     * Ekspresi SQL untuk mengurutkan berdasarkan urutan hari (Senin..Sabtu),
+     * memanfaatkan fungsi FIELD() pada MySQL.
+     *
+     * @param string $column nama kolom hari (default `hari`)
+     * @param bool $desc urutkan menurun
+     */
+    public static function orderByHariExpression(string $column = 'hari', bool $desc = false): \yii\db\Expression
+    {
+        $days = "'" . implode("','", self::HARI) . "'";
+
+        return new \yii\db\Expression("FIELD($column, $days)" . ($desc ? ' DESC' : ' ASC'));
+    }
 }

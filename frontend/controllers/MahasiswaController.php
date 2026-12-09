@@ -82,7 +82,7 @@ class MahasiswaController extends Controller
             ->where(['mata_kuliah.prodi_id' => $mhs->prodi_id])
             ->andWhere(['<=', 'mata_kuliah.semester', $mhs->semester])
             ->andWhere(['jadwal.tahun_ajaran_id' => $tahunAktif->id])
-            ->orderBy(['jadwal.hari' => SORT_ASC, 'jadwal.jam_mulai' => SORT_ASC])
+            ->orderBy([Jadwal::orderByHariExpression('jadwal.hari'), 'jadwal.jam_mulai' => SORT_ASC])
             ->all();
 
         return $this->render('krs', [
@@ -171,7 +171,7 @@ class MahasiswaController extends Controller
         if ($tahunAktif !== null) {
             $krs = Krs::find()->where(['mahasiswa_id' => $mhs->id, 'tahun_ajaran_id' => $tahunAktif->id])->one();
             if ($krs !== null) {
-                $jadwal = $krs->getJadwals()->with(['mataKuliah', 'dosen'])->orderBy(['hari' => SORT_ASC, 'jam_mulai' => SORT_ASC])->all();
+                $jadwal = $krs->getJadwals()->with(['mataKuliah', 'dosen'])->orderBy([Jadwal::orderByHariExpression(), 'jam_mulai' => SORT_ASC])->all();
             }
         }
 

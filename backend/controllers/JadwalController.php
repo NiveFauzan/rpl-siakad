@@ -24,7 +24,22 @@ class JadwalController extends BaseController
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort' => ['defaultOrder' => ['hari' => SORT_ASC, 'jam_mulai' => SORT_ASC]],
+            'sort' => [
+                'defaultOrder' => ['hari' => SORT_ASC, 'jam_mulai' => SORT_ASC],
+                'attributes' => [
+                    'hari' => [
+                        'asc' => [Jadwal::orderByHariExpression()],
+                        'desc' => [Jadwal::orderByHariExpression('hari', true)],
+                        'label' => 'Hari',
+                    ],
+                    'jam_mulai',
+                    'jam_selesai',
+                    'mata_kuliah_id',
+                    'dosen_id',
+                    'kelas',
+                    'ruang',
+                ],
+            ],
             'pagination' => ['pageSize' => 20],
         ]);
 
