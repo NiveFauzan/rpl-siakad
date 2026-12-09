@@ -393,6 +393,17 @@ a:hover {
     padding: 0.85rem 1.25rem;
 }
 
+.card-header-actions {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.card-header-actions .card-header-action {
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
 .card-title {
     font-family: var(--font-serif);
     font-weight: 500;

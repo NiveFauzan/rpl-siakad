@@ -37,9 +37,9 @@ $krsTerbaru = $krsTerbaru ?? [];
 <div class="row">
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header d-flex align-items-center justify-content-between">
-                <h3 class="card-title">Jadwal perkuliahan terbaru</h3>
-                <?= Html::a('Lihat semua', ['jadwal/index'], ['class' => 'btn btn-sm btn-default']) ?>
+            <div class="card-header d-flex align-items-center">
+                <h3 class="card-title mb-0">Jadwal perkuliahan terbaru</h3>
+                <?= Html::a('Lihat semua', ['jadwal/index'], ['class' => 'btn btn-sm btn-default ml-auto']) ?>
             </div>
             <div class="card-body table-responsive p-0">
                 <table class="table table-hover">
@@ -73,9 +73,9 @@ $krsTerbaru = $krsTerbaru ?? [];
 
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header d-flex align-items-center justify-content-between">
-                <h3 class="card-title">KRS terbaru</h3>
-                <?= Html::a('Semua', ['krs/index'], ['class' => 'btn btn-sm btn-default']) ?>
+            <div class="card-header d-flex align-items-center">
+                <h3 class="card-title mb-0">KRS terbaru</h3>
+                <?= Html::a('Semua', ['krs/index'], ['class' => 'btn btn-sm btn-default ml-auto']) ?>
             </div>
             <div class="card-body p-0">
                 <ul class="list-group list-group-flush">
