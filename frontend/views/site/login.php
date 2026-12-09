@@ -50,11 +50,22 @@ $this->title = 'Masuk · Mahasiswa & Dosen';
 
             <?= $form->field($model, 'password', [
                 'options' => ['class' => 'login-field'],
-                'inputOptions' => ['class' => 'form-control', 'placeholder' => 'Masukkan password'],
+            ])->passwordInput([
+                'class' => 'form-control',
+                'placeholder' => 'Masukkan password',
+                'autocomplete' => 'current-password',
             ])->label('Password') ?>
 
             <div class="login-form-actions">
-                <?= $form->field($model, 'rememberMe', ['options' => ['class' => 'login-remember']])->checkbox(['label' => 'Ingat saya']) ?>
+                <?= $form->field($model, 'rememberMe', [
+                    'options' => ['class' => 'login-remember'],
+                    'template' => "{input}\n{label}\n{error}",
+                ])->checkbox([
+                    'label' => 'Ingat saya',
+                    'uncheck' => '0',
+                    'value' => '1',
+                    'id' => 'remember-me-frontend',
+                ]) ?>
                 <?= Html::submitButton('Masuk <span aria-hidden="true">→</span>', ['class' => 'btn login-submit', 'name' => 'login-button']) ?>
             </div>
 
