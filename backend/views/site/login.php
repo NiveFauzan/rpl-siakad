@@ -10,8 +10,13 @@ $this->title = 'Masuk · Admin & Kaprodi';
 ?>
 <div class="login-box">
     <div class="login-logo mb-4">
-        <a href="<?= Yii::$app->homeUrl ?>"><span class="brand-mark"></span>SIAKAD</a>
-        <p class="mb-0 mt-2" style="color:var(--faint);font-size:0.88rem;">Sistem Informasi Akademik</p>
+        <a href="<?= Yii::$app->homeUrl ?>" class="login-brand-link">
+            <span class="brand-emblem brand-emblem-login" aria-hidden="true"><span class="brand-emblem-s">S</span></span>
+            <span class="login-brand-copy">
+                <span class="login-brand-name">SIAKAD</span>
+                <span class="login-brand-sub">Sistem Informasi Akademik</span>
+            </span>
+        </a>
     </div>
 
     <div class="card">

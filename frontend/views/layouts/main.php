@@ -62,8 +62,10 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
     <!-- Sidebar -->
     <aside class="main-sidebar">
         <a href="<?= Yii::$app->homeUrl ?>" class="brand-link">
-            <span class="brand-mark"></span>
-            <span>
+            <span class="brand-emblem" aria-label="SIAKAD">
+                <span class="brand-emblem-s">S</span>
+            </span>
+            <span class="brand-copy">
                 <span class="brand-text">SIAKAD</span>
                 <span class="brand-sub">Portal Akademik</span>
             </span>

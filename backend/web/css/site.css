@@ -107,32 +107,65 @@ a:hover {
 /* Brand */
 .brand-link {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 1.4rem 1.5rem 1.1rem;
+    align-items: center;
+    gap: 11px;
+    padding: 1.15rem 1.25rem;
     text-decoration: none;
     color: #fff;
     border-bottom: 1px solid var(--nav-line);
+    min-height: 72px;
 }
 
 .brand-link:hover {
     color: #fff;
 }
 
-.brand-mark {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
+.brand-emblem {
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex: 0 0 42px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.brand-emblem::before,
+.brand-emblem::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    height: 1px;
     background: var(--accent);
-    align-self: center;
-    flex-shrink: 0;
+}
+
+.brand-emblem::before { top: 7px; }
+.brand-emblem::after { bottom: 7px; }
+
+.brand-emblem-s {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.brand-copy {
+    min-width: 0;
+    display: block;
 }
 
 .brand-text {
+    display: block;
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: -0.01em;
+    font-size: 1.42rem;
+    letter-spacing: 0.02em;
     color: #fff;
     line-height: 1;
 }
@@ -142,9 +175,10 @@ a:hover {
     font-family: var(--font-sans);
     font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     color: var(--faint);
-    margin-top: 2px;
+    margin-top: 5px;
+    white-space: nowrap;
 }
 
 /* Sidebar nav */
@@ -716,23 +750,48 @@ label, .control-label {
     max-width: 92vw;
 }
 
-.login-logo a {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 2.2rem;
-    color: #fff;
-    letter-spacing: -0.01em;
+.login-logo a,
+.login-logo .login-brand-link {
     text-decoration: none;
 }
 
-.login-logo a:hover {
-    color: #fff;
+.login-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
 }
 
-.login-logo .brand-mark {
-    width: 12px;
-    height: 12px;
-    margin-right: 8px;
+.brand-emblem-login {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+}
+
+.brand-emblem-login .brand-emblem-s {
+    font-size: 1.85rem;
+}
+
+.login-brand-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.login-brand-name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 2.15rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.login-brand-sub {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--faint);
+    margin-top: 7px;
+    letter-spacing: 0.01em;
 }
 
 .login-card-body {
