@@ -362,7 +362,7 @@ a:hover {
    Page header
    ============================================================ */
 .content-header {
-    padding: 1.25rem 1.75rem 0.65rem;
+    padding: 1.25rem 16px 0.65rem;
     text-align: left;
 }
 
@@ -1340,9 +1340,29 @@ label, .control-label {
         padding-right: 16px;
     }
 
-    .content > .container-fluid {
+    .content-header > .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .content {
         padding-left: 16px;
         padding-right: 16px;
+    }
+
+    .content > .container-fluid {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .content > .container-fluid > .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .content > .container-fluid > .row > [class*="col-"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 
     .login-page {
