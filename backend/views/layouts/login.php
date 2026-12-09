@@ -8,7 +8,41 @@ use yii\helpers\Html;
 \backend\assets\DesignAsset::register($this);
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
 $this->registerJsFile('https://unpkg.com/lucide@latest', ['position' => \yii\web\View::POS_END]);
-$this->registerJs('lucide.createIcons();', \yii\web\View::POS_END);
+$this->registerJs(<<<JS
+function initPasswordToggles() {
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    document.querySelectorAll('.login-password-toggle').forEach(function (button) {
+        if (button.dataset.initialized === '1') {
+            return;
+        }
+        button.dataset.initialized = '1';
+
+        button.addEventListener('click', function () {
+            var targetId = button.getAttribute('data-password-target');
+            var input = document.getElementById(targetId);
+            if (!input) {
+                return;
+            }
+
+            var showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+            button.classList.toggle('is-visible', showPassword);
+            button.setAttribute('aria-label', showPassword ? 'Sembunyikan password' : 'Tampilkan password');
+            button.setAttribute('title', showPassword ? 'Sembunyikan password' : 'Tampilkan password');
+            input.focus();
+        });
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPasswordToggles);
+} else {
+    initPasswordToggles();
+}
+JS, \yii\web\View::POS_END);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
