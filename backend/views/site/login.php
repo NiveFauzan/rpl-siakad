@@ -48,18 +48,20 @@ $this->title = 'Masuk · Admin & Kaprodi';
                 'inputOptions' => ['class' => 'form-control', 'autofocus' => true, 'placeholder' => 'Masukkan username'],
             ])->label('Username') ?>
 
-            <?= $form->field($model, 'password', [
-                'options' => ['class' => 'login-field login-password-field'],
-            ])->passwordInput([
-                'class' => 'form-control login-password-input',
-                'placeholder' => 'Masukkan password',
-                'autocomplete' => 'current-password',
-                'id' => 'login-password-backend',
-            ])->label('Password') ?>
-            <button type="button" class="login-password-toggle" data-password-target="login-password-backend" aria-label="Tampilkan password" title="Tampilkan password">
-                <i data-lucide="eye" class="password-eye-open"></i>
-                <i data-lucide="eye-off" class="password-eye-off"></i>
-            </button>
+            <div class="login-password-field">
+                <?= $form->field($model, 'password', [
+                    'options' => ['class' => 'login-field'],
+                ])->passwordInput([
+                    'class' => 'form-control login-password-input',
+                    'placeholder' => 'Masukkan password',
+                    'autocomplete' => 'current-password',
+                    'id' => 'login-password-backend',
+                ])->label('Password') ?>
+                <button type="button" class="login-password-toggle" data-password-target="login-password-backend" aria-label="Tampilkan password" title="Tampilkan password">
+                    <i data-lucide="eye" class="password-eye-open"></i>
+                    <i data-lucide="eye-off" class="password-eye-off"></i>
+                </button>
+            </div>
 
             <div class="login-form-actions">
                 <div class="login-remember">
