@@ -142,7 +142,7 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
                             'tag' => 'ol',
                             'class' => 'breadcrumb page-breadcrumb',
                             'itemTemplate' => "<li class=\"breadcrumb-item\">{link}</li>\n",
-                            'activeItemTemplate' => "<li class=\"breadcrumb-item active\" aria-current=\"page\">{link}</li>\n",
+                            'activeItemTemplate' => "<li class=\"breadcrumb-item active\" aria-current=\"page\"><span>{link}</span></li>\n",
                             'homeLink' => ['label' => 'Beranda', 'url' => ['site/index']],
                             'links' => $this->params['breadcrumbs'] ?? [],
                             'options' => ['aria-label' => 'Breadcrumb'],
