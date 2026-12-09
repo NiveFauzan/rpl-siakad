@@ -57,15 +57,15 @@ $this->title = 'Masuk · Admin & Kaprodi';
             ])->label('Password') ?>
 
             <div class="login-form-actions">
-                <?= $form->field($model, 'rememberMe', [
-                    'options' => ['class' => 'login-remember'],
-                    'template' => "{input}\n{label}\n{error}",
-                ])->checkbox([
-                    'label' => 'Ingat saya',
-                    'uncheck' => '0',
-                    'value' => '1',
-                    'id' => 'remember-me-backend',
-                ]) ?>
+                <div class="login-remember">
+                    <?= Html::hiddenInput('LoginForm[rememberMe]', '0') ?>
+                    <?= Html::checkbox('LoginForm[rememberMe]', $model->rememberMe, [
+                        'id' => 'remember-me-backend',
+                        'value' => '1',
+                        'class' => 'login-checkbox-input',
+                    ]) ?>
+                    <?= Html::label('Ingat saya', 'remember-me-backend', ['class' => 'login-checkbox-label']) ?>
+                </div>
                 <?= Html::submitButton('Masuk <span aria-hidden="true">→</span>', ['class' => 'btn login-submit', 'name' => 'login-button']) ?>
             </div>
 
