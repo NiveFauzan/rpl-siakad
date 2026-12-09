@@ -12,10 +12,10 @@ Sistem dibangun dengan framework **Yii2 (Advanced Project Template)** arsitektur
 - **Tools & Kolaborasi:** Git & GitHub, Figma (UI/UX), PlantUML (UML)
 
 ## Anggota Kelompok 3 & Pembagian Tugas
-1. **Hanif Fauzan** — Project Manager, System Analyst & Database Engineer (perancangan kebutuhan, UML, skema database MySQL, koordinasi tim)
-2. **Hang Fathih Aghna** — Backend & Logic Developer (arsitektur MVC, autentikasi multi-role, controller KRS/jadwal/nilai, RBAC)
-3. **PUTRA TEGAR** — UI/UX Designer & Frontend Developer (desain Figma, layout AdminLTE, tampilan halaman Mahasiswa, Dosen, Admin)
-4. **Muhammad Luthfi Syardi** — Quality Assurance, Integration & Technical Writer (pengujian, integrasi modul, dokumentasi & laporan RPL)
+1. **Hanif Fauzan** ([@NiveFauzan](https://github.com/NiveFauzan)) — Project Manager, System Analyst & Database Engineer (perancangan kebutuhan, UML, skema database MySQL, koordinasi tim)
+2. **Hang Fathih Aghna** ([@fathihaghna](https://github.com/fathihaghna)) — Backend & Logic Developer (arsitektur MVC, autentikasi multi-role, controller KRS/jadwal/nilai, RBAC)
+3. **Putra Tegar** ([@putrategar123](https://github.com/putrategar123)) — UI/UX Designer & Frontend Developer (desain Figma, layout AdminLTE, tampilan halaman Mahasiswa, Dosen, Admin)
+4. **Muhammad Luthfi Syardi** ([@mluthfisyardi](https://github.com/mluthfisyardi)) — Quality Assurance, Integration & Technical Writer (pengujian, integrasi modul, dokumentasi & laporan RPL)
 
 ## Aktor & Hak Akses
 | Aktor | Hak Akses |
