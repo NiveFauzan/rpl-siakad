@@ -20,6 +20,9 @@ nbproject
 # windows thumbnail cache
 Thumbs.db
 
+# playwright mcp screenshots
+/.playwright-mcp/
+
 # composer vendor dir
 /vendor
 

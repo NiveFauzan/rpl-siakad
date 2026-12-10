@@ -52,20 +52,34 @@ rpl-siakad/
 ```
 
 ## Instalasi & Menjalankan
+
+### 1. Siapkan database
+
+Buat database `rpl-siakad` melalui phpMyAdmin atau MySQL:
+
+```sql
+CREATE DATABASE `rpl-siakad` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Konfigurasi koneksi ada di `common/config/main-local.php` (default XAMPP: host `localhost`, user `root`, password kosong). File konfigurasi lokal sudah disertakan di repo agar bisa langsung dipakai; sesuaikan jika MySQL di komputer lain memakai password/port berbeda.
+
+### 2. Install dependensi & migrasi
+
 ```bash
-# 1. Install dependensi
 composer install
 
-# 2. Jalankan migrasi (skema tabel)
-php yii migrate
-
-# 3. Jalankan migrasi RBAC (jika belum pernah)
+# Tabel RBAC harus dibuat lebih dulu
 php yii migrate --migrationPath=@yii/rbac/migrations
-php yii migrate
 
-# 4. Akses aplikasi
-#    Backend  : http://localhost/rpl-siakad/backend/web/
-#    Frontend : http://localhost/rpl-siakad/frontend/web/
+# Skema SIAKAD + seed data demo
+php yii migrate
+```
+
+### 3. Akses aplikasi
+
+```bash
+# Backend  : http://localhost/rpl-siakad/backend/web/
+# Frontend : http://localhost/rpl-siakad/frontend/web/
 ```
 
 ## Akun Demo (seed)
