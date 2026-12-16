@@ -57,9 +57,18 @@ $this->title = 'Ajukan Akun';
                 'inputOptions' => [
                     'class' => 'form-control',
                     'placeholder' => 'Contoh: 20240005',
-                    'autocomplete' => 'username',
+                    'autocomplete' => 'off',
                 ],
             ])->label('NIM') ?>
+
+            <?= $form->field($model, 'username', [
+                'options' => ['class' => 'login-field'],
+                'inputOptions' => [
+                    'class' => 'form-control',
+                    'placeholder' => 'Username untuk login',
+                    'autocomplete' => 'off',
+                ],
+            ])->label('Username')->hint('Username ini akan dipakai untuk masuk setelah akun disetujui.') ?>
 
             <?= $form->field($model, 'email', [
                 'options' => ['class' => 'login-field'],
