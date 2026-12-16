@@ -149,11 +149,3 @@ Deploy image dilayani oleh Apache dan Yii2 menggunakan `Dockerfile`. Pada startu
 - `docs/laporan.md` — ringkasan laporan proyek
 - `docs/uml/` — diagram Use Case, Activity, Sequence, Class, dan Component
 
-## Repository
-
-Sumber kode: https://github.com/NiveFauzan/rpl-siakad
-
-Branch utama:
-
-- `main` — versi siap review dan deployment
-- `develop` — sinkron dengan versi `main` saat rilis saat ini
