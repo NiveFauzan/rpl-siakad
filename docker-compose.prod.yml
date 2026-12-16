@@ -1,0 +1,36 @@
+# Production-like stack for testing the Dockerfile locally.
+#   docker compose -f docker-compose.prod.yml up --build
+#   open http://localhost:8080 (portal) and http://localhost:8080/backend/ (admin)
+services:
+
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      YII_ENV: prod
+      YII_DEBUG: "0"
+      DB_DSN: "mysql:host=mysql;port=3306;dbname=rpl-siakad"
+      DB_USER: siakad
+      DB_PASSWORD: siakad
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: rpl-siakad
+      MYSQL_USER: siakad
+      MYSQL_PASSWORD: siakad
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
