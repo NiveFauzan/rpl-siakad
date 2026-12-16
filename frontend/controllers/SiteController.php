@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\models\ChangePasswordForm;
 use common\models\Dosen;
 use common\models\Jadwal;
 use common\models\Krs;
@@ -11,9 +12,13 @@ use common\models\LoginForm;
 use common\models\Mahasiswa;
 use common\models\Nilai;
 use common\models\Presensi;
+use common\models\ResetPasswordForm;
 use common\models\TahunAjaran;
+use common\models\User;
+use frontend\models\PasswordResetRequestForm;
 use frontend\models\PengajuanAkunForm;
 use Yii;
+use yii\base\InvalidArgumentException;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
@@ -32,11 +37,11 @@ class SiteController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['login', 'ajukan-akun', 'error'],
+                        'actions' => ['login', 'ajukan-akun', 'lupa-password', 'reset-password', 'error'],
                         'allow' => true,
                     ],
                     [
-                        'actions' => ['logout', 'index'],
+                        'actions' => ['logout', 'index', 'change-password'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -140,6 +145,94 @@ class SiteController extends Controller
         }
 
         return $this->render('ajukan-akun', ['model' => $model]);
+    }
+
+    public function actionLupaPassword(): string|Response
+    {
+        if (!Yii::$app->user->isGuest) {
+            return $this->goHome();
+        }
+
+        $this->layout = 'login';
+        $this->view->params['bodyClass'] = 'login-page-scroll';
+
+        $model = new PasswordResetRequestForm();
+        $model->allowedRoles = ['mahasiswa', 'dosen'];
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            $model->sendEmail(
+                Yii::$app->mailer,
+                (string) (Yii::$app->params['supportEmail'] ?? 'no-reply@siakad.local'),
+                'SIAKAD',
+            );
+
+            if ($model->devResetUrl !== null) {
+                Yii::$app->session->set('password_reset_dev_url', $model->devResetUrl);
+            }
+
+            Yii::$app->session->setFlash(
+                'success',
+                'Jika email atau username terdaftar sebagai akun aktif, kami telah mengirimkan tautan reset password ke email Anda.',
+            );
+
+            return $this->redirect(['lupa-password']);
+        }
+
+        $devResetUrl = Yii::$app->session->get('password_reset_dev_url');
+        if ($devResetUrl !== null) {
+            Yii::$app->session->remove('password_reset_dev_url');
+        }
+
+        return $this->render('lupa-password', [
+            'model' => $model,
+            'devResetUrl' => $devResetUrl,
+            'expireMinutes' => intdiv((int) (Yii::$app->params['user.passwordResetTokenExpire'] ?? 3600), 60),
+        ]);
+    }
+
+    public function actionResetPassword(string $token = ''): string|Response
+    {
+        $this->layout = 'login';
+        $this->view->params['bodyClass'] = 'login-page-scroll';
+
+        try {
+            $model = new ResetPasswordForm($token, ['allowedRoles' => ['mahasiswa', 'dosen']]);
+        } catch (InvalidArgumentException $e) {
+            Yii::$app->session->setFlash('error', 'Tautan reset password tidak valid atau sudah kedaluwarsa. Silakan minta tautan baru.');
+
+            return $this->redirect(['lupa-password']);
+        }
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            if ($model->resetPassword()) {
+                Yii::$app->session->setFlash('success', 'Password berhasil diperbarui. Silakan masuk dengan password baru.');
+
+                return $this->redirect(['login']);
+            }
+
+            Yii::$app->session->setFlash('error', 'Terjadi kendala saat menyimpan password baru. Silakan coba lagi.');
+        }
+
+        return $this->render('reset-password', ['model' => $model]);
+    }
+
+    public function actionChangePassword(): string|Response
+    {
+        /** @var User $user */
+        $user = Yii::$app->user->identity;
+        $model = new ChangePasswordForm($user);
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            if ($model->changePassword()) {
+                Yii::$app->session->setFlash('success', 'Password berhasil diperbarui. Gunakan password baru pada login berikutnya.');
+
+                return $this->refresh();
+            }
+
+            Yii::$app->session->setFlash('error', 'Terjadi kendala saat menyimpan password baru. Silakan coba lagi.');
+        }
+
+        return $this->render('@common/views/account/change-password', ['model' => $model]);
     }
 
     public function actionLogout(): Response

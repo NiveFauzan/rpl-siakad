@@ -18,7 +18,7 @@ $this->title = 'Masuk · Mahasiswa & Dosen';
 <div class="login-shell login-shell-portal">
     <aside class="login-showcase">
         <a href="<?= Yii::$app->homeUrl ?>" class="login-brand-link">
-            <span class="brand-emblem brand-emblem-login" aria-hidden="true"><span class="brand-emblem-s">S</span></span>
+            <?= common\components\BrandLogo::svg('brand-emblem brand-emblem-login') ?>
             <span class="login-brand-copy">
                 <span class="login-brand-name">SIAKAD</span>
                 <span class="login-brand-sub">Sistem Informasi Akademik</span>
@@ -88,9 +88,8 @@ $this->title = 'Masuk · Mahasiswa & Dosen';
             <p class="login-alternate">
                 Belum punya akun? <a href="<?= Url::to(['site/ajukan-akun']) ?>">Ajukan akun</a>
             </p>
-
             <p class="login-alternate login-alternate-muted">
-                Admin & kaprodi masuk lewat <a href="http://localhost/rpl-siakad/backend/web/">panel administrasi</a>
+                <a href="<?= Url::to(['site/lupa-password']) ?>">Lupa password?</a>
             </p>
         </div>
     </main>

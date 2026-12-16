@@ -5,6 +5,7 @@
 
 use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
+use yii\helpers\Url;
 
 $this->title = 'Masuk · Admin & Kaprodi';
 ?>
@@ -17,7 +18,7 @@ $this->title = 'Masuk · Admin & Kaprodi';
 <div class="login-shell login-shell-admin">
     <aside class="login-showcase">
         <a href="<?= Yii::$app->homeUrl ?>" class="login-brand-link">
-            <span class="brand-emblem brand-emblem-login" aria-hidden="true"><span class="brand-emblem-s">S</span></span>
+            <?= common\components\BrandLogo::svg('brand-emblem brand-emblem-login') ?>
             <span class="login-brand-copy">
                 <span class="login-brand-name">SIAKAD</span>
                 <span class="login-brand-sub">Sistem Informasi Akademik</span>
@@ -79,7 +80,11 @@ $this->title = 'Masuk · Admin & Kaprodi';
             <?php ActiveForm::end(); ?>
 
             <p class="login-alternate">
-                Mahasiswa & dosen masuk lewat <a href="http://localhost/rpl-siakad/frontend/web/">portal akademik</a>
+                Lupa password? <a href="<?= Url::to(['site/lupa-password']) ?>">Atur ulang di sini</a>
+            </p>
+
+            <p class="login-alternate login-alternate-muted">
+                Mahasiswa & dosen masuk lewat <a href="<?= Yii::$app->params['frontendUrl'] ?? '/rpl-siakad/frontend/web/' ?>">portal akademik</a>
             </p>
         </div>
     </main>

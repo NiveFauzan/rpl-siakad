@@ -19,7 +19,7 @@ $this->title = 'Ajukan Akun';
 <div class="login-shell login-shell-portal">
     <aside class="login-showcase">
         <a href="<?= Yii::$app->homeUrl ?>" class="login-brand-link">
-            <span class="brand-emblem brand-emblem-login" aria-hidden="true"><span class="brand-emblem-s">S</span></span>
+            <?= common\components\BrandLogo::svg('brand-emblem brand-emblem-login') ?>
             <span class="login-brand-copy">
                 <span class="login-brand-name">SIAKAD</span>
                 <span class="login-brand-sub">Sistem Informasi Akademik</span>

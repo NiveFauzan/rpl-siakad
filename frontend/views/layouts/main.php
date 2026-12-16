@@ -72,9 +72,7 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
     <!-- Sidebar -->
     <aside class="main-sidebar">
         <a href="<?= Yii::$app->homeUrl ?>" class="brand-link">
-            <span class="brand-emblem" aria-label="SIAKAD">
-                <span class="brand-emblem-s">S</span>
-            </span>
+            <?= common\components\BrandLogo::svg('brand-emblem') ?>
             <span class="brand-copy">
                 <span class="brand-text">SIAKAD</span>
                 <span class="brand-sub">Portal Akademik</span>
@@ -131,6 +129,7 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
                     <div class="dropdown-menu dropdown-menu-right">
                         <span class="dropdown-header text-muted"><?= $roleLabel ?></span>
                         <div class="dropdown-divider"></div>
+                        <?= Html::a('<i data-lucide="key-round" class="mr-2"></i>Ganti password', ['/site/change-password'], ['class' => 'dropdown-item d-flex align-items-center']) ?>
                         <?= Html::a('<i data-lucide="log-out" class="mr-2"></i>Keluar', ['/site/logout'], ['data-method' => 'post', 'class' => 'dropdown-item d-flex align-items-center']) ?>
                     </div>
                 </li>
