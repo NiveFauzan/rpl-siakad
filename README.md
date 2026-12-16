@@ -33,6 +33,9 @@ Sistem dibangun dengan framework **Yii2 (Advanced Project Template)** arsitektur
 5. **Presensi & Nilai** — input presensi & nilai oleh dosen, lihat riwayat oleh mahasiswa.
 6. **Laporan** — rekap nilai, presensi, dan data akademik.
 
+### Pengajuan Akun
+Mahasiswa atau dosen yang sudah terdaftar di data master tetapi belum memiliki akun dapat mengajukan akun melalui tautan **Ajukan akun** di halaman login frontend (`/site/ajukan-akun`). Pengajuan diverifikasi oleh **Admin Akademik** pada menu **Pengajuan akun** (`/pengajuan-akun/index`); jumlah pengajuan yang menunggu juga tampil pada kartu dashboard admin. Role pengguna ditetapkan otomatis oleh sistem sesuai jenis pemohon (mahasiswa/dosen), sehingga pemohon tidak dapat memilih role sendiri. Tidak ada pendaftaran mandiri di luar alur ini.
+
 ## Struktur Direktori (Yii2 Advanced)
 ```text
 rpl-siakad/

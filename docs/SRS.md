@@ -37,6 +37,8 @@ SIAKAD merupakan aplikasi baru yang menggantikan proses manual/terpisah. Aplikas
 | Dosen | Mengelola presensi dan nilai pada jadwal mengajarnya |
 | Mahasiswa | Mengisi KRS, melihat jadwal, nilai, dan presensi |
 
+Mahasiswa dan Dosen yang sudah terdaftar pada data master tetapi belum memiliki akun dapat mengajukan akun (klaim akun), namun tidak dapat menentukan role-nya sendiri — role ditetapkan sistem berdasarkan jenis pemohon.
+
 #### 2.3 Lingkungan Operasi
 - Web server: Apache (XAMPP)
 - PHP 8.2, MySQL Server
@@ -66,6 +68,9 @@ SIAKAD merupakan aplikasi baru yang menggantikan proses manual/terpisah. Aplikas
 | F-18 | Mahasiswa dapat melihat riwayat presensi | Mahasiswa |
 | F-19 | Admin/Kaprodi dapat melihat rekap nilai & presensi | Admin, Kaprodi |
 | F-20 | Admin/Kaprodi dapat melihat rekap mahasiswa per prodi | Admin, Kaprodi |
+| F-21 | Pemohon (mahasiswa/dosen terdaftar) dapat mengajukan akun dengan verifikasi NIM/NIDN | Mahasiswa, Dosen |
+| F-22 | Admin dapat menyetujui atau menolak pengajuan akun; role ditentukan sistem dari jenis pemohon | Admin |
+| F-23 | Admin dapat melihat jumlah pengajuan akun yang menunggu verifikasi pada dashboard dan menu | Admin |
 
 ### 4. Kebutuhan Non-Fungsional
 
@@ -85,6 +90,7 @@ SIAKAD merupakan aplikasi baru yang menggantikan proses manual/terpisah. Aplikas
 3. **Data Management** — CRUD master data (AdminLTE GridView + form).
 4. **Transaction** — pengisian KRS, input presensi & nilai.
 5. **Report** — rekap nilai, presensi, dan data akademik.
+6. **Pengajuan Akun** — formulir klaim akun untuk mahasiswa/dosen dan halaman verifikasi untuk Admin Akademik.
 
 ### 6. Diagram UML
 Diagram lengkap tersedia pada folder `docs/uml/`:

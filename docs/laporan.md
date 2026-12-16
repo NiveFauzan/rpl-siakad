@@ -36,6 +36,7 @@ Proyek ini mengembangkan **Sistem Informasi Akademik (SIAKAD)** berbasis web men
 4. Input presensi & nilai oleh dosen.
 5. Lihat jadwal, nilai, IPK, dan presensi oleh mahasiswa.
 6. Laporan rekap nilai, presensi, dan mahasiswa per prodi.
+7. Pengajuan akun (klaim akun dengan verifikasi Admin).
 
 ### 6. Panduan Menjalankan
 ```bash
