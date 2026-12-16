@@ -84,7 +84,7 @@ $this->title = 'Lupa Password';
                 Ingat password Anda? <a href="<?= Url::to(['site/login']) ?>">Kembali ke halaman masuk</a>
             </p>
             <p class="login-alternate login-alternate-muted">
-                Mahasiswa &amp; dosen masuk lewat <a href="<?= Html::encode(Yii::$app->params['frontendUrl'] ?? '/rpl-siakad/frontend/web/') ?>">portal akademik</a>
+                Mahasiswa &amp; dosen masuk lewat <a href="<?= Html::encode(Yii::$app->params['frontendUrl'] ?? '/site/login') ?>">portal akademik</a>
             </p>
         </div>
     </main>

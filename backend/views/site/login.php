@@ -84,7 +84,7 @@ $this->title = 'Masuk · Admin & Kaprodi';
             </p>
 
             <p class="login-alternate login-alternate-muted">
-                Mahasiswa & dosen masuk lewat <a href="<?= Yii::$app->params['frontendUrl'] ?? '/rpl-siakad/frontend/web/' ?>">portal akademik</a>
+                Mahasiswa & dosen masuk lewat <a href="<?= Yii::$app->params['frontendUrl'] ?? '/site/login' ?>">portal akademik</a>
             </p>
         </div>
     </main>
