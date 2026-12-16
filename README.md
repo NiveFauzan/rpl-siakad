@@ -61,7 +61,7 @@ Stack utama:
 
 ## Pengajuan Akun
 
-Mahasiswa atau dosen yang belum memiliki akun dapat mengajukan akun dari portal frontend. Pemohon memasukkan jenis identitas, NIM atau NIDN, email, dan password.
+Mahasiswa atau dosen yang belum memiliki akun dapat mengajukan akun dari portal frontend. Pemohon memasukkan jenis identitas, NIM atau NIDN, username (dipakai untuk login), email, dan password.
 
 Alur pengajuan:
 

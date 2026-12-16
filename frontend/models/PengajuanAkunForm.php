@@ -21,6 +21,7 @@ class PengajuanAkunForm extends Model
 {
     public string $tipe = PengajuanAkun::TIPE_MAHASISWA;
     public string $identitas = '';
+    public string $username = '';
     public string $email = '';
     public string $password = '';
     public string $password_confirm = '';
@@ -28,8 +29,12 @@ class PengajuanAkunForm extends Model
     public function rules(): array
     {
         return [
-            [['tipe', 'identitas', 'email', 'password', 'password_confirm'], 'required'],
+            [['tipe', 'identitas', 'username', 'email', 'password', 'password_confirm'], 'required'],
             [['tipe'], 'in', 'range' => array_keys(PengajuanAkun::tipeLabels())],
+            [['username'], 'trim'],
+            [['username'], 'string', 'min' => 4, 'max' => 32],
+            [['username'], 'match', 'pattern' => '/^[A-Za-z0-9._-]+$/', 'message' => 'Username hanya boleh berisi huruf, angka, titik, garis bawah, dan strip.'],
+            [['username'], 'validateUsername'],
             [['email'], 'trim'],
             [['email'], 'email'],
             [['identitas'], 'string', 'max' => 20],
@@ -45,6 +50,7 @@ class PengajuanAkunForm extends Model
         return [
             'tipe' => 'Jenis Pemohon',
             'identitas' => 'NIM / NIDN',
+            'username' => 'Username',
             'email' => 'Email',
             'password' => 'Password',
             'password_confirm' => 'Ulangi Password',
@@ -55,6 +61,7 @@ class PengajuanAkunForm extends Model
     {
         $this->identitas = trim($this->identitas);
         $this->email = trim($this->email);
+        $this->username = trim($this->username);
 
         return parent::beforeValidate();
     }
@@ -96,14 +103,21 @@ class PengajuanAkunForm extends Model
 
             return;
         }
+    }
 
-        $usernameTaken = User::find()->where(['username' => $this->identitas])->exists()
+    public function validateUsername(string $attribute): void
+    {
+        if ($this->hasErrors($attribute)) {
+            return;
+        }
+
+        $taken = User::find()->where(['username' => $this->username])->exists()
             || PengajuanAkun::find()
-                ->where(['username' => $this->identitas, 'status' => PengajuanAkun::STATUS_PENDING])
+                ->where(['username' => $this->username, 'status' => PengajuanAkun::STATUS_PENDING])
                 ->exists();
 
-        if ($usernameTaken) {
-            $this->addError($attribute, 'Username untuk identitas ini sudah dipakai. Hubungi Admin Akademik.');
+        if ($taken) {
+            $this->addError($attribute, 'Username sudah dipakai. Silakan pilih username lain.');
         }
     }
 
@@ -129,7 +143,7 @@ class PengajuanAkunForm extends Model
         $pengajuan->identitas = $this->identitas;
         $pengajuan->nama = $master->nama;
         $pengajuan->email = $this->email;
-        $pengajuan->username = $this->identitas;
+        $pengajuan->username = $this->username;
         $pengajuan->status = PengajuanAkun::STATUS_PENDING;
         $pengajuan->password_hash = Yii::$app->security->generatePasswordHash($this->password);
 
