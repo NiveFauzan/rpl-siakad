@@ -1,5 +1,15 @@
 <?php
 
+// DB_SSL_CA may be a path to a CA file or the PEM contents themselves.
+$dbSslCa = getenv('DB_SSL_CA') ?: null;
+if ($dbSslCa !== null && str_contains($dbSslCa, 'BEGIN CERTIFICATE')) {
+    $caFile = sys_get_temp_dir() . '/db-ca-' . md5($dbSslCa) . '.pem';
+    if (!is_file($caFile)) {
+        file_put_contents($caFile, $dbSslCa);
+    }
+    $dbSslCa = $caFile;
+}
+
 return [
     'container' => [
         'singletons' => [
@@ -36,13 +46,14 @@ return [
         ],
     ],
     'components' => [
-        'db' => [
+        'db' => array_filter([
             'class' => \yii\db\Connection::class,
-            'dsn' => 'mysql:host=localhost;dbname=rpl-siakad',
-            'username' => 'root',
-            'password' => '',
+            'dsn' => getenv('DB_DSN') ?: 'mysql:host=localhost;dbname=rpl-siakad',
+            'username' => getenv('DB_USER') !== false ? getenv('DB_USER') : 'root',
+            'password' => getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '',
             'charset' => 'utf8',
-        ],
+            'attributes' => $dbSslCa ? [PDO::MYSQL_ATTR_SSL_CA => $dbSslCa] : null,
+        ], static fn ($v) => $v !== null),
         'mailer' => \yii\mail\MailerInterface::class,
     ],
 ];
