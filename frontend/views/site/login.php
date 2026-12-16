@@ -4,6 +4,7 @@
 /** @var common\models\LoginForm $model */
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\bootstrap4\ActiveForm;
 
 $this->title = 'Masuk · Mahasiswa & Dosen';
@@ -41,6 +42,12 @@ $this->title = 'Masuk · Mahasiswa & Dosen';
         </div>
 
         <div class="login-card-body">
+            <?php foreach (Yii::$app->session->getAllFlashes() as $type => $messages): ?>
+                <?php foreach ((array) $messages as $message): ?>
+                    <div class="login-flash login-flash-<?= $type === 'error' ? 'danger' : Html::encode($type) ?>"><?= Html::encode($message) ?></div>
+                <?php endforeach; ?>
+            <?php endforeach; ?>
+
             <?php $form = ActiveForm::begin(['id' => 'login-form', 'options' => ['class' => 'login-form']]); ?>
 
             <?= $form->field($model, 'username', [
@@ -79,6 +86,10 @@ $this->title = 'Masuk · Mahasiswa & Dosen';
             <?php ActiveForm::end(); ?>
 
             <p class="login-alternate">
+                Belum punya akun? <a href="<?= Url::to(['site/ajukan-akun']) ?>">Ajukan akun</a>
+            </p>
+
+            <p class="login-alternate login-alternate-muted">
                 Admin & kaprodi masuk lewat <a href="http://localhost/rpl-siakad/backend/web/">panel administrasi</a>
             </p>
         </div>

@@ -55,7 +55,7 @@ JS, \yii\web\View::POS_END);
     <title><?= Html::encode($this->title) ?> · SIAKAD</title>
     <?php $this->head() ?>
 </head>
-<body class="hold-transition login-page">
+<body class="hold-transition login-page<?= !empty($this->params['bodyClass']) ? ' ' . Html::encode($this->params['bodyClass']) : '' ?>">
 <?php $this->beginBody() ?>
 <?= $content ?>
 <?php $this->endBody() ?>

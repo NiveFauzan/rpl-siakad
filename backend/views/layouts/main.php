@@ -4,6 +4,7 @@
 /* @var $content string */
 
 use yii\helpers\Html;
+use common\models\PengajuanAkun;
 use common\models\User;
 
 \backend\assets\DesignAsset::register($this);
@@ -35,6 +36,7 @@ $roleLabel = match ($role) {
     default => 'Pengguna',
 };
 $initial = $displayName !== '' ? mb_substr($displayName, 0, 1) : 'S';
+$pengajuanPending = $role === 'admin' ? PengajuanAkun::findPendingCount() : 0;
 
 $controllerId = Yii::$app->controller->id ?? '';
 $actionId = Yii::$app->controller->action->id ?? '';
@@ -97,6 +99,14 @@ $isActiveRoute = fn (string $controller, string $action = ''): string => (
 
                 <?php if ($role === 'admin'): ?>
                     <li class="nav-header">Pengaturan</li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= $isActive(['pengajuan-akun']) ?>" href="<?= \yii\helpers\Url::to(['pengajuan-akun/index']) ?>">
+                            <i data-lucide="user-plus"></i> Pengajuan akun
+                            <?php if ($pengajuanPending > 0): ?>
+                                <span class="badge badge-warning ml-1"><?= (int) $pengajuanPending ?></span>
+                            <?php endif; ?>
+                        </a>
+                    </li>
                     <li class="nav-item"><a class="nav-link <?= $isActive(['user']) ?>" href="<?= \yii\helpers\Url::to(['user/index']) ?>"><i data-lucide="settings"></i> Pengguna</a></li>
                 <?php endif; ?>
             </ul>

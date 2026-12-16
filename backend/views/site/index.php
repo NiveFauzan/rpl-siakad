@@ -32,6 +32,19 @@ $krsTerbaru = $krsTerbaru ?? [];
         <p class="stat-value"><?= $counts['krsMenunggu'] ?? 0 ?></p>
         <p class="stat-foot"><?= $counts['krsDisetujui'] ?? 0 ?> disetujui</p>
     </div>
+    <?php if (isset($counts['pengajuanMenunggu'])): ?>
+        <div class="stat-card">
+            <p class="stat-label">Pengajuan akun</p>
+            <p class="stat-value"><?= (int) $counts['pengajuanMenunggu'] ?></p>
+            <p class="stat-foot">
+                <?= Html::a(
+                    'Tinjau pengajuan',
+                    ['pengajuan-akun/index'],
+                    ['style' => 'color: var(--accent); font-weight: 600;'],
+                ) ?>
+            </p>
+        </div>
+    <?php endif; ?>
 </div>
 
 <div class="row">

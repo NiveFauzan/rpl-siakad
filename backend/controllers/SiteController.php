@@ -11,6 +11,7 @@ use common\models\Krs;
 use common\models\Mahasiswa;
 use common\models\MataKuliah;
 use common\models\Nilai;
+use common\models\PengajuanAkun;
 use common\models\Presensi;
 use common\models\Prodi;
 use common\models\TahunAjaran;
@@ -62,6 +63,10 @@ class SiteController extends BaseController
             'krsMenunggu' => (int) Krs::find()->where(['status' => Krs::STATUS_SUBMITTED])->count(),
             'krsDisetujui' => (int) Krs::find()->where(['status' => Krs::STATUS_APPROVED])->count(),
         ];
+
+        if (Yii::$app->user->identity->hasRole('admin')) {
+            $counts['pengajuanMenunggu'] = PengajuanAkun::findPendingCount();
+        }
 
         return $this->render('index', [
             'counts' => $counts,

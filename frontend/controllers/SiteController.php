@@ -12,6 +12,7 @@ use common\models\Mahasiswa;
 use common\models\Nilai;
 use common\models\Presensi;
 use common\models\TahunAjaran;
+use frontend\models\PengajuanAkunForm;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -31,7 +32,7 @@ class SiteController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['login', 'error'],
+                        'actions' => ['login', 'ajukan-akun', 'error'],
                         'allow' => true,
                     ],
                     [
@@ -120,6 +121,25 @@ class SiteController extends Controller
         return $this->render('login', [
             'model' => $model,
         ]);
+    }
+
+    public function actionAjukanAkun(): string|Response
+    {
+        if (!Yii::$app->user->isGuest) {
+            return $this->goHome();
+        }
+
+        $this->layout = 'login';
+        $this->view->params['bodyClass'] = 'login-page-scroll';
+
+        $model = new PengajuanAkunForm();
+        if ($model->load(Yii::$app->request->post()) && $model->submit()) {
+            Yii::$app->session->setFlash('success', 'Pengajuan akun terkirim. Tunggu verifikasi Admin Akademik sebelum mencoba masuk.');
+
+            return $this->redirect(['login']);
+        }
+
+        return $this->render('ajukan-akun', ['model' => $model]);
     }
 
     public function actionLogout(): Response
