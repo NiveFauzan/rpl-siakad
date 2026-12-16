@@ -1,252 +1,159 @@
-# SISTEM AKADEMIK (SIAKAD) — Kelompok 3 (RPL)
+# SIAKAD — Sistem Informasi Akademik
 
-Aplikasi web **Sistem Informasi Akademik (SIAKAD)** untuk membantu pengelolaan data akademik: mahasiswa, dosen, mata kuliah, jadwal perkuliahan, pengisian KRS, presensi, input & rekap nilai, serta laporan akademik secara terstruktur.
+SIAKAD adalah aplikasi web Sistem Informasi Akademik untuk Kelompok 3 RPL. Repository ini menyediakan portal akademik untuk Mahasiswa dan Dosen serta panel administrasi untuk Admin Akademik dan Kaprodi.
 
-Sistem dibangun dengan framework **Yii2 (Advanced Project Template)** arsitektur **MVC**, memakai **RBAC** untuk pemisahan hak akses 4 aktor: **Admin Akademik**, **Kaprodi**, **Dosen**, dan **Mahasiswa**.
+## Akses Aplikasi
 
-## Tech Stack
-- **Framework:** Yii2 (Advanced Template) — PHP 8.2
-- **Frontend:** HTML5, CSS3 (Bootstrap 4 via **AdminLTE 3**), JavaScript
-- **Database:** MySQL Server (XAMPP)
-- **Autentikasi & Otorisasi:** Yii2 RBAC (DbManager)
-- **Tools & Kolaborasi:** Git & GitHub, Figma (UI/UX), PlantUML (UML)
+| Area | Aktor | URL |
+|---|---|---|
+| Portal Akademik | Mahasiswa dan Dosen | https://rpl-siakad-production.up.railway.app/ |
+| Panel Administrasi | Admin Akademik dan Kaprodi | https://rpl-siakad-production.up.railway.app/backend |
 
-## Anggota Kelompok 3 & Pembagian Tugas
-1. **Hanif Fauzan** ([@NiveFauzan](https://github.com/NiveFauzan)) — Project Manager, System Analyst & Database Engineer (perancangan kebutuhan, UML, skema database MySQL, koordinasi tim)
-2. **Hang Fathih Aghna** ([@fathihaghna](https://github.com/fathihaghna)) — Backend & Logic Developer (arsitektur MVC, autentikasi multi-role, controller KRS/jadwal/nilai, RBAC)
-3. **Putra Tegar** ([@putrategar123](https://github.com/putrategar123)) — UI/UX Designer & Frontend Developer (desain Figma, layout AdminLTE, tampilan halaman Mahasiswa, Dosen, Admin)
-4. **Muhammad Luthfi Syardi** ([@mluthfisyardi](https://github.com/mluthfisyardi)) — Quality Assurance, Integration & Technical Writer (pengujian, integrasi modul, dokumentasi & laporan RPL)
+### Akun Demo
 
-## Aktor & Hak Akses
-| Aktor | Hak Akses |
-|---|---|
-| Admin Akademik | Semua hak: kelola pengguna, master data, jadwal, verifikasi KRS, laporan |
-| Kaprodi | Kelola master data, jadwal, verifikasi KRS, laporan |
-| Dosen | Jadwal mengajar, input presensi, input nilai |
-| Mahasiswa | Pengisian KRS, lihat jadwal, lihat nilai, lihat presensi |
-
-## Fitur Utama
-1. **Manajemen Akun & Hak Akses** — login multi-role (RBAC) dan pengelolaan pengguna.
-2. **Manajemen Master Akademik** — prodi, mahasiswa, dosen, mata kuliah, tahun ajaran.
-3. **Jadwal Perkuliahan** — pengaturan jadwal per mata kuliah/kelas.
-4. **KRS** — pengisian KRS mahasiswa dan verifikasi oleh admin/kaprodi.
-5. **Presensi & Nilai** — input presensi & nilai oleh dosen, lihat riwayat oleh mahasiswa.
-6. **Laporan** — rekap nilai, presensi, dan data akademik.
-
-### Pengajuan Akun
-Mahasiswa atau dosen yang sudah terdaftar di data master tetapi belum memiliki akun dapat mengajukan akun melalui tautan **Ajukan akun** di halaman login frontend (`/site/ajukan-akun`). Pengajuan diverifikasi oleh **Admin Akademik** pada menu **Pengajuan akun** (`/pengajuan-akun/index`); jumlah pengajuan yang menunggu juga tampil pada kartu dashboard admin. Role pengguna ditetapkan otomatis oleh sistem sesuai jenis pemohon (mahasiswa/dosen), sehingga pemohon tidak dapat memilih role sendiri. Tidak ada pendaftaran mandiri di luar alur ini.
-
-## Struktur Direktori (Yii2 Advanced)
-```text
-rpl-siakad/
-├── backend/                 # Panel Admin Akademik & Kaprodi
-│   ├── controllers/         # Prodi, Mahasiswa, Dosen, MataKuliah, Jadwal, Krs, Laporan, User, dll.
-│   └── views/               # Tampilan AdminLTE (layout + CRUD + laporan)
-├── frontend/                # Portal Mahasiswa & Dosen
-│   ├── controllers/         # MahasiswaController, DosenController
-│   └── views/               # KRS, jadwal, nilai, presensi
-├── common/
-│   ├── models/              # AR models (User, Mahasiswa, Dosen, Krs, Nilai, dll.)
-│   └── config/              # Konfigurasi bersama (db, authManager/RBAC)
-├── console/
-│   └── migrations/          # Migrasi database (skema + RBAC + seed)
-├── vendor/
-└── README.md
-```
-
-## Instalasi & Menjalankan (untuk orang lain)
-
-Panduan ini untuk pertama kali mengambil project dari GitHub dan menjalankannya di komputer lain (Windows + XAMPP).
-
-### 0. Prasyarat
-
-Pastikan sudah terpasang:
-
-- **Git** — cek dengan `git --version`
-- **XAMPP** dengan PHP 8.2+ dan MySQL — cek dengan `php -v`
-- **Composer** — cek dengan `composer -V`
-
-Jika `php` atau `composer` tidak dikenali, gunakan path langsung:
-
-```bat
-C:\xampp\php\php.exe -v
-C:\xampp\php\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar -V
-```
-
-### 1. Ambil project dari GitHub
-
-Buka terminal, lalu masuk ke folder `htdocs` XAMPP:
-
-```bat
-cd C:\xampp\htdocs
-git clone https://github.com/NiveFauzan/rpl-siakad.git
-cd rpl-siakad
-```
-
-Jika project **sudah pernah di-clone** dan hanya ingin mengambil update terbaru:
-
-```bat
-cd C:\xampp\htdocs\rpl-siakad
-git pull origin main
-```
-
-> Pastikan folder project bernama `rpl-siakad`. Jika nama folder berbeda, sesuaikan URL di langkah 5.
-
-### 2. Jalankan Apache dan MySQL
-
-Buka **XAMPP Control Panel**, lalu klik **Start** pada:
-
-- Apache
-- MySQL
-
-Pastikan tidak ada error port. Apache harus berjalan agar aplikasi bisa dibuka lewat browser.
-
-### 3. Buat database
-
-Buka **http://localhost/phpmyadmin**, lalu:
-
-1. Klik **New / Baru** di sidebar kiri.
-2. Isi nama database: `rpl-siakad`.
-3. Pilih collation: `utf8mb4_unicode_ci`.
-4. Klik **Create / Buat**.
-
-Alternatif lewat terminal:
-
-```bat
-C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE `rpl-siakad` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-```
-
-### 4. Cek konfigurasi database
-
-Buka file:
-
-```text
-common/config/main-local.php
-```
-
-Bagian pentingnya:
-
-```php
-'db' => [
-    'class' => \yii\db\Connection::class,
-    'dsn' => 'mysql:host=localhost;dbname=rpl-siakad',
-    'username' => 'root',
-    'password' => '',
-    'charset' => 'utf8',
-],
-```
-
-Default XAMPP: user `root`, password kosong. Jika MySQL di komputermu memakai password atau port lain, ubah bagian tersebut, misalnya:
-
-```php
-'dsn' => 'mysql:host=127.0.0.1;port=3307;dbname=rpl-siakad',
-'username' => 'root',
-'password' => 'passwordmu',
-```
-
-### 5. Install dependensi
-
-Dari root project (`C:\xampp\htdocs\rpl-siakad`):
-
-```bat
-composer install
-```
-
-Jika Composer tidak dikenali:
-
-```bat
-C:\xampp\php\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
-```
-
-Tunggu sampai folder `vendor` selesai dibuat. Tanpa `vendor`, file `yii` tidak bisa dijalankan.
-
-### 6. Jalankan migrasi database
-
-Urutannya penting. Pertama buat tabel RBAC:
-
-```bat
-php yii migrate --migrationPath=@yii/rbac/migrations
-```
-
-Lalu buat tabel SIAKAD dan isi data demo:
-
-```bat
-php yii migrate
-```
-
-Saat muncul pertanyaan:
-
-```text
-Apply all? (yes|no)
-```
-
-ketik `yes` lalu Enter.
-
-Jika `php` tidak dikenali:
-
-```bat
-C:\xampp\php\php.exe yii migrate --migrationPath=@yii/rbac/migrations
-C:\xampp\php\php.exe yii migrate
-```
-
-Ringkasan file migrasi:
-
-| Perintah | Fungsi |
-|---|---|
-| `migrate --migrationPath=@yii/rbac/migrations` | Membuat tabel `auth_*` untuk RBAC |
-| `migrate` | Membuat tabel akademik + RBAC SIAKAD + data demo |
-
-### 7. Buka aplikasi
-
-Pastikan Apache dan MySQL masih berjalan.
-
-| Area | URL |
-|---|---|
-| Panel Admin / Kaprodi | http://localhost/rpl-siakad/backend/web/ |
-| Portal Mahasiswa / Dosen | http://localhost/rpl-siakad/frontend/web/ |
-
-Jika folder project bukan `rpl-siakad`, ganti bagian `rpl-siakad` pada URL sesuai nama foldermu.
-
-### 8. Login
-
-Gunakan akun demo berikut:
-
-| Role | Username | Password |
+| Aktor | Username | Password |
 |---|---|---|
 | Admin Akademik | `admin` | `admin123` |
 | Kaprodi | `kaprodi` | `kaprodi123` |
-| Dosen | `dosen1` / `dosen2` | `dosen123` |
-| Mahasiswa | `mhs1` ... `mhs4` | `mhs123` |
+| Dosen | `dosen1` atau `dosen2` | `dosen123` |
+| Mahasiswa | `mhs1` hingga `mhs4` | `mhs123` |
 
-Admin dan Kaprodi masuk lewat **backend**. Dosen dan Mahasiswa masuk lewat **frontend**.
+## Tentang Repository
 
-### 9. Update project setelah ada perubahan
+Repository ini dibangun menggunakan Yii2 Advanced Project Template dan menerapkan pemisahan hak akses berbasis RBAC. Aplikasi terhubung ke database MySQL dan sudah dikemas untuk deployment menggunakan Docker serta Railway.
 
-Jika sudah pernah clone dan ingin mengambil update dari GitHub:
+Stack utama:
 
-```bat
-cd C:\xampp\htdocs\rpl-siakad
-git pull origin main
-composer install
-php yii migrate
+- PHP 8.3
+- Yii2 Advanced Project Template
+- Apache
+- MySQL
+- Bootstrap 4 dan AdminLTE 3
+- Lucide Icons
+- Yii RBAC
+- Docker
+- Railway
+
+## Aktor dan Hak Akses
+
+| Aktor | Hak akses utama |
+|---|---|
+| Admin Akademik | Pengelolaan pengguna, master data, jadwal, pengajuan akun, verifikasi KRS, dan laporan |
+| Kaprodi | Pengelolaan master data, jadwal, verifikasi KRS, dan laporan |
+| Dosen | Jadwal mengajar, input presensi, dan input nilai |
+| Mahasiswa | Pengisian KRS, jadwal kuliah, nilai, dan presensi |
+
+## Fitur Utama
+
+- Autentikasi dan otorisasi multi-role
+- Pengelolaan akun Admin, Kaprodi, Dosen, dan Mahasiswa
+- Pengajuan akun mahasiswa/dosen dengan verifikasi Admin Akademik
+- Lupa password dan ganti password untuk seluruh actor
+- Pengelolaan prodi, mahasiswa, dosen, mata kuliah, dan tahun ajaran
+- Pengelolaan jadwal kuliah
+- Pengisian KRS oleh mahasiswa
+- Verifikasi KRS oleh Admin/Kaprodi
+- Input dan rekap presensi
+- Input dan rekap nilai
+- Rekap laporan akademik
+- Dashboard khusus berdasarkan role
+- Identitas visual SIAKAD dengan logo akademik berbasis SVG
+
+## Pengajuan Akun
+
+Mahasiswa atau dosen yang belum memiliki akun dapat mengajukan akun dari portal frontend. Pemohon memasukkan jenis identitas, NIM atau NIDN, email, dan password.
+
+Alur pengajuan:
+
+1. Pemohon mengirim pengajuan dengan status `pending`.
+2. Sistem mengecek data mahasiswa/dosen pada master data.
+3. Pemohon tidak dapat memilih role secara langsung.
+4. Admin Akademik menyetujui atau menolak pengajuan.
+5. Jika disetujui, sistem membuat akun aktif, memberikan role sesuai identitas, dan menautkan `user_id` ke profil akademik.
+
+Role selalu ditentukan oleh tipe identitas, bukan oleh input pengguna.
+
+## Pemulihan dan Keamanan Akun
+
+Fitur pemulihan akun mencakup:
+
+- Permintaan lupa password dengan email atau username
+- Tautan reset password dengan masa berlaku
+- Penolakan token kedaluwarsa atau tidak valid
+- Pembuatan password baru dengan konfirmasi
+- Ganti password untuk akun yang sudah login
+- Validasi password lama
+- Larangan menggunakan password lama sebagai password baru
+
+## Struktur Repository
+
+```text
+rpl-siakad/
+├── backend/
+│   ├── controllers/          # Controller panel Admin dan Kaprodi
+│   ├── views/                # Tampilan AdminLTE backend
+│   └── web/                  # Entry point backend
+├── frontend/
+│   ├── controllers/          # Controller portal Mahasiswa dan Dosen
+│   ├── models/               # Form pengajuan dan pemulihan password
+│   ├── views/                # Tampilan portal akademik
+│   └── web/                  # Entry point frontend
+├── common/
+│   ├── components/           # Komponen bersama, termasuk BrandLogo
+│   ├── config/               # Konfigurasi database dan komponen Yii
+│   ├── mail/                 # Template email
+│   ├── models/               # User, Mahasiswa, Dosen, KRS, Nilai, dan model lain
+│   └── views/                # Tampilan bersama
+├── console/
+│   └── migrations/           # Schema, RBAC, permission, dan seed data
+├── docker/
+│   ├── apache.conf           # Virtual host Apache
+│   ├── entrypoint.sh         # Persiapan runtime dan migrasi
+│   └── php.ini               # Konfigurasi PHP produksi
+├── Dockerfile                # Image produksi aplikasi
+├── docker-compose.prod.yml   # Pengujian stack Docker lokal
+├── render.yaml               # Blueprint deployment Render
+└── README.md
 ```
 
-`composer install` dan `php yii migrate` hanya perlu dijalankan ulang jika ada perubahan dependensi atau migrasi. Jika tidak ada perubahan, cukup `git pull`.
+## Modul Utama
 
-### 10. Troubleshooting
-
-| Masalah | Penyebab & solusi |
+| Modul | Deskripsi |
 |---|---|
-| `could not open input file: yii` | Terminal belum berada di root project, atau file `yii` belum ada. Jalankan `cd C:\xampp\htdocs\rpl-siakad`, lalu `dir yii`. Jika belum ada, `git pull origin main`. |
-| `Class "yii\bootstrap4\ActiveForm" not found` | Dependensi Bootstrap 4 belum terpasang. Jalankan `composer install` di root project, lalu restart Apache. Jika masih muncul: `composer require yiisoft/yii2-bootstrap4:~2.0.8`. |
-| `Unknown database 'rpl-siakad'` | Database belum dibuat. Ulangi langkah 3. |
-| `Connection refused` / `2002` | MySQL belum berjalan, atau host/port di `main-local.php` salah. |
-| `Class not found` / `vendor/autoload.php` | Dependensi belum terpasang. Jalankan `composer install`. |
-| Halaman 404 | Apache belum berjalan, atau URL/folder project salah. |
-| Tampilan CSS tidak berubah | Hard refresh browser: `Ctrl + Shift + R`. |
-| Login berhasil tapi 403 | Akun tidak sesuai portal. Admin/Kaprodi lewat backend; Dosen/Mahasiswa lewat frontend. |
+| Pengguna | Autentikasi, role RBAC, lupa password, dan ganti password |
+| Mahasiswa | Data identitas akademik, semester, prodi, dan akun |
+| Dosen | Profil dosen, NIDN, jadwal mengajar, presensi, dan nilai |
+| Mata Kuliah | Master mata kuliah dan bobot SKS |
+| Jadwal | Jadwal perkuliahan untuk mahasiswa dan dosen |
+| KRS | Pengisian dan verifikasi rencana studi |
+| Presensi | Rekam kehadiran mahasiswa |
+| Nilai | Input nilai dan perhitungan hasil akademik |
+| Laporan | Rekap nilai, presensi, dan data akademik |
+| Pengajuan Akun | Klaim akun dosen/mahasiswa untuk verifikasi Admin |
 
-## Dokumentasi Proyek
-- Diagram UML (Use Case, Activity, Sequence, Class, Component, Deployment) — lihat `docs/uml/`
-- Dokumen SRS — lihat `docs/SRS.md`
-- Laporan akhir RPL — lihat `docs/laporan.md`
+## Deployment
+
+Aplikasi dipublikasikan menggunakan Docker pada Railway.
+
+URL publik:
+
+- Mahasiswa/Dosen: https://rpl-siakad-production.up.railway.app/
+- Admin/Kaprodi: https://rpl-siakad-production.up.railway.app/backend
+
+Deploy image dilayani oleh Apache dan Yii2 menggunakan `Dockerfile`. Pada startup, aplikasi dapat menjalankan migrasi database berdasarkan environment `RUN_MIGRATIONS`. Koneksi database dipasang melalui environment variables sehingga credential tidak disimpan dalam repository.
+
+## Dokumentasi
+
+- `docs/SRS.md` — spesifikasi kebutuhan perangkat lunak
+- `docs/testing.md` — laporan dan kasus pengujian
+- `docs/laporan.md` — ringkasan laporan proyek
+- `docs/uml/` — diagram Use Case, Activity, Sequence, Class, dan Component
+
+## Repository
+
+Sumber kode: https://github.com/NiveFauzan/rpl-siakad
+
+Branch utama:
+
+- `main` — versi siap review dan deployment
+- `develop` — sinkron dengan versi `main` saat rilis saat ini
